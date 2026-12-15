@@ -136,7 +136,7 @@ Key functions:
   (rendered as Yes/No in the variant card) and the result
 - `variantNeedsCard()` (in `ui.js`) — a variant card only shows while input is
   needed (loading, manual P/LP review, flowchart questions); otherwise the
-  summary table (whose ClinVar pill links to the record) covers it
+  summary table (which links to the ClinVar record) covers it
 
 ### Tab 3 — Solid Tumour Variants, Local Workflow (`js/workflow.js`, `js/workflow-ui.js`)
 

@@ -797,14 +797,17 @@ function updateResultsPanel(v = 'std') {
     const rows = pairs.map(({ state, result }) => {
         const { gene, coding, clinvarClass, clinvarId } = state;
 
-        // The pill links to the ClinVar record (the variant card is often hidden)
+        // The variant card is often hidden, so the ClinVar record is linked here too:
+        // from the pill and from a visible link under it
+        const clinvarUrl = `https://www.ncbi.nlm.nih.gov/clinvar/variation/${clinvarId}/`;
         const pill = clinvarClass
             ? `<span class="o-cv-pill ${getClassColor(clinvarClass)}" title="${clinvarClass}">${abbreviateClinvar(clinvarClass)}</span>`
             : '';
         const cvCell = !clinvarClass
             ? `<span style="color:var(--mute-light); font-style:italic;">N/A</span>`
             : clinvarId
-                ? `<a href="https://www.ncbi.nlm.nih.gov/clinvar/variation/${clinvarId}/" target="_blank" rel="noopener" title="Open ClinVar record">${pill}</a>`
+                ? `<a href="${clinvarUrl}" target="_blank" rel="noopener" title="Open ClinVar record">${pill}</a>
+                   <div><a href="${clinvarUrl}" target="_blank" rel="noopener" class="o-extlink">ClinVar record&nbsp;↗</a></div>`
                 : pill;
 
         let recCell;
