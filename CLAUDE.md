@@ -82,6 +82,7 @@ Key data objects:
   route to eligibility is missed
 - `dxCategories` — criteria list per category (breast/ovarian/prostate/biliary/
   pancreatic share one merged list, mirroring v4.0)
+- `dxCategoryNotes` — CCO guidance shown under a section's criteria (sarcomas: pediatric)
 - `dxSynonyms` — everyday terms and abbreviations for search
 
 Key functions:

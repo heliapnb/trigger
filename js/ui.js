@@ -42,9 +42,10 @@ function selectDx(dx) {
     const hasAJ = allGroups.some(g => g.key === 'AshkenaziJewish');
     const groups = allGroups.map(g => {
         const list = `<ul class="o-crit">${g.criteria.map(q => `<li>${q}</li>`).join('')}</ul>`;
+        const note = g.note ? `<p class="o-crit-note"><strong>${g.note.label}:</strong> ${g.note.text}</p>` : '';
         return g.key === 'General' && dxMapping[dx] !== 'General'
             ? `<details class="o-crit-group o-crit-general"><summary>General criteria — apply to any cancer (${g.criteria.length})</summary>${list}</details>`
-            : `<div class="o-crit-group"><h3 class="o-crit-title">${g.title}</h3>${list}</div>`;
+            : `<div class="o-crit-group"><h3 class="o-crit-title">${g.title}</h3>${list}${note}</div>`;
     }).join('');
 
     const container = document.getElementById('eligQuestions');

@@ -127,6 +127,14 @@ const dxCategoryTitles = {
     "AshkenaziJewish": "Ashkenazi Jewish panel — for patients who do not meet any of the criteria above"
 };
 
+// CCO notes shown under a group's criteria (guidance, not criteria)
+const dxCategoryNotes = {
+    "SoftTissue": {
+        label: "If the patient is under 18 (pediatric)",
+        text: "In the pediatric context, consider ordering a combination of panels and/or single genes (e.g., GIST, Schwannomatosis, Rhabdoid Panels) or the Comprehensive Panel for specific non-rhabdomyosarcoma soft tissue sarcomas."
+    }
+};
+
 // Each diagnosis's main section. Sections that also apply are in dxAlsoCheck.
 const dxMapping = {
     // General criteria that apply across all disease sites
@@ -379,6 +387,7 @@ function getCriteriaGroups(dx) {
     return keys.map(key => ({
         key,
         title: dxAlsoCheckTitles[dx]?.[key] || dxCategoryTitles[key],
-        criteria: dxCategories[key]
+        criteria: dxCategories[key],
+        note: dxCategoryNotes[key]
     }));
 }
