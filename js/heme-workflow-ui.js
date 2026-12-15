@@ -342,7 +342,7 @@ registerWorkflowKind('heme', {
     validate: validateHemeWorkflow,
     differences: hemeWorkflowDifferences,
     storeKey: HEME_WORKFLOW_STORE_KEY,
-    fileSuffix: '.octane-heme-workflow.json',
+    fileSuffix: '.tiger-heme-workflow.json',
     sectionName: 'Hematologic Malignancies section',
     runName: 'Run a case',
     ids: { bar: 'hwfBar', file: 'hwfFileInput' },

@@ -11,7 +11,7 @@
 
 const HEME_WORKFLOW_FORMAT = 'octane-heme-workflow';
 const HEME_WORKFLOW_SCHEMA = 1;
-const ORIGINAL_HEME_NAME = 'Original OCTANE hematologic workflow';
+const ORIGINAL_HEME_NAME = 'Original TIGER hematologic workflow';
 const HEME_WORKFLOW_STORE_KEY = 'octane.localHemeWorkflows.v1';
 
 // Panel names offered in the editor (any other name can be typed)
@@ -156,7 +156,7 @@ function validateHemeWorkflow(obj) {
     };
 
     if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return { ok: false, errors: ['This is not a workflow file.'] };
-    if (obj.format !== HEME_WORKFLOW_FORMAT) return { ok: false, errors: ['This is not an OCTANE hematologic workflow file.'] };
+    if (obj.format !== HEME_WORKFLOW_FORMAT) return { ok: false, errors: ['This is not a TIGER hematologic workflow file.'] };
     if (obj.schema !== HEME_WORKFLOW_SCHEMA) return { ok: false, errors: ['This workflow file was made by a different version of the tool.'] };
 
     let nodes = 0;

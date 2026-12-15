@@ -1,5 +1,5 @@
 // --- GERMLINE DATA ---
-// Follows the OCTANE solid-tumour flowchart: P/LP tumour variant → main gene list
+// Follows the TIGER solid-tumour flowchart: P/LP tumour variant → main gene list
 // or known founder variant → age-dependent genes (≤30y, Box A) → other clinical
 // suspicion. These objects encode clinical recommendations — see CLAUDE.md.
 

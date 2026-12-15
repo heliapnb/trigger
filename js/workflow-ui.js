@@ -35,13 +35,13 @@ function shortCondition(c, gene) {
 function workflowLabelHtml(wf) {
     const diffs = workflowDifferences(wf);
     if (!diffs.length) {
-        return `<div class="o-wf-label">Workflow: <strong>${ORIGINAL_WORKFLOW_NAME}</strong> — the built-in OCTANE solid-tumour flowchart, unchanged.</div>`;
+        return `<div class="o-wf-label">Workflow: <strong>${ORIGINAL_WORKFLOW_NAME}</strong> — the built-in TIGER solid-tumour flowchart, unchanged.</div>`;
     }
     const shown = diffs.slice(0, 8).map(d => `<li>${italicizeGenes(escHtml(d))}</li>`).join('');
     const more = diffs.length > 8 ? `<li>…and ${diffs.length - 8} more (see the decision tree).</li>` : '';
     return `<div class="o-wf-label is-custom">
         Workflow: <strong>${escHtml(wf.name)}</strong> — custom local workflow${wf.edited ? `, edited ${fmtDate(wf.edited)}` : ''}.
-        ${plural(diffs.length, 'difference')} from the built-in OCTANE flowchart:
+        ${plural(diffs.length, 'difference')} from the built-in TIGER flowchart:
         <ul>${shown}${more}</ul>
     </div>`;
 }
@@ -193,10 +193,10 @@ const STORAGE_WARNING = 'Saved workflows live only in this browser on this compu
 const TIPS = {
     save: `Keeps this workflow in this browser so you can reopen it later from “Saved on this computer”. ${STORAGE_WARNING}`,
     setDefault: `Opens this workflow automatically in this tab next time, on this browser and computer only (it is saved here first if needed). ${STORAGE_WARNING}`,
-    stopDefault: 'This tab will open with the original OCTANE workflow next time. Your saved workflow is kept.',
+    stopDefault: 'This tab will open with the original TIGER workflow next time. Your saved workflow is kept.',
     download: 'Recommended. Saves the workflow as a file on your computer — a permanent copy you can back up, email to colleagues, and open in any browser or device with “Load file”.',
     load: 'Opens a workflow file downloaded earlier (yours or a colleague’s). It replaces the active workflow, so save or download the current one first if you want to keep it.',
-    reset: 'Switches this tab back to the built-in OCTANE flowchart. Saved workflows and downloaded files are not deleted.',
+    reset: 'Switches this tab back to the built-in TIGER flowchart. Saved workflows and downloaded files are not deleted.',
     open: 'Makes this saved workflow the active one.',
     remove: 'Removes this workflow from this browser. This cannot be undone — a downloaded copy of the file is not affected.',
     apply: 'Makes the run view follow your edited decision tree. This does not save it — save it on this computer or download the file afterwards.',
@@ -533,7 +533,7 @@ function renderWorkflowTree(focusKind) {
     const diffs = workflowDifferences(wf);
     const diffHtml = diffs.length
         ? `<ul>${diffs.map(d => `<li>${italicizeGenes(escHtml(d))}</li>`).join('')}</ul>`
-        : '<p class="o-wf-none">None — this matches the built-in OCTANE flowchart.</p>';
+        : '<p class="o-wf-none">None — this matches the built-in TIGER flowchart.</p>';
 
     const editBar = editing ? `
         <div class="o-wf-editbar o-wf-noprint">
@@ -587,7 +587,7 @@ function renderWorkflowTree(focusKind) {
             </div>
         </div>
         <div class="o-wf-diffs">
-            <div class="o-crit-label">Differences from the built-in OCTANE flowchart</div>
+            <div class="o-crit-label">Differences from the built-in TIGER flowchart</div>
             ${diffHtml}
         </div>`;
 
@@ -685,7 +685,7 @@ function renderGeneEditor() {
                 <button class="o-modal-close" onclick="closeGeneEditor()" aria-label="Close">×</button>
             </div>
             <div class="o-modal-body">
-                ${orig ? '' : '<p class="o-wf-notice">This gene is not on this list in the built-in OCTANE flowchart.</p>'}
+                ${orig ? '' : '<p class="o-wf-notice">This gene is not on this list in the built-in TIGER flowchart.</p>'}
                 ${body}
                 <div class="o-crit-label" style="margin-top:18px;">Local note (optional)</div>
                 <p class="o-hint">Shown with this gene’s recommendation.</p>
@@ -768,7 +768,7 @@ registerWorkflowKind('solid', {
     validate: validateWorkflow,
     differences: workflowDifferences,
     storeKey: WORKFLOW_STORE_KEY,
-    fileSuffix: '.octane-workflow.json',
+    fileSuffix: '.tiger-workflow.json',
     sectionName: 'Solid Tumour section',
     runName: 'Run variants',
     ids: { bar: 'wfBar', file: 'wfFileInput' },
