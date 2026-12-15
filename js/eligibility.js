@@ -127,6 +127,22 @@ const dxCategoryTitles = {
     "AshkenaziJewish": "Ashkenazi Jewish panel — for patients who do not meet any of the criteria above"
 };
 
+// CCO notes shown under a group's criteria (guidance, not criteria). notFor lists
+// diagnoses in the section that the note's own wording does not cover.
+const dxCategoryNotes = {
+    "SoftTissue": [
+        {
+            label: "Referral to clinical genetics",
+            text: "A separate referral to clinical genetics may be required for broader assessment and genetic testing for children with a sarcoma. Patients with syndromic presentations may require a physical exam by a clinical geneticist or physician with specialized training in genetics. Alternative testing may be prioritized based on genetics assessment (e.g., single gene testing, genome-wide sequencing)."
+        },
+        {
+            label: "If the patient is under 18 (pediatric)",
+            text: "In the pediatric context, consider ordering a combination of panels and/or single genes (e.g., GIST, Schwannomatosis, Rhabdoid Panels) or the Comprehensive Panel for specific non-rhabdomyosarcoma soft tissue sarcomas.",
+            notFor: ["Rhabdomyosarcoma", "Osteosarcoma"]
+        }
+    ]
+};
+
 // Each diagnosis's main section. Sections that also apply are in dxAlsoCheck.
 const dxMapping = {
     // General criteria that apply across all disease sites
@@ -379,6 +395,7 @@ function getCriteriaGroups(dx) {
     return keys.map(key => ({
         key,
         title: dxAlsoCheckTitles[dx]?.[key] || dxCategoryTitles[key],
-        criteria: dxCategories[key]
+        criteria: dxCategories[key],
+        notes: (dxCategoryNotes[key] || []).filter(n => !n.notFor?.includes(dx))
     }));
 }
