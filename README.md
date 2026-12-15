@@ -1,4 +1,4 @@
-# OctaneWeb — HCT Clinical Support Tool v2.1
+# TIGER (Tumour Informed Germline Evaluation Recommendations) — HCT Clinical Support Tool v2.1
 
 A clinical decision support web app for hereditary cancer / Hematopoietic Cell Transplantation (HCT) workflows, built for Ontario Health – Cancer Care Ontario (CCO).
 
@@ -8,7 +8,7 @@ A clinical decision support web app for hereditary cancer / Hematopoietic Cell T
 Search a patient's diagnosis and check which CCO criteria apply. Any single criterion confirms eligibility for hereditary cancer testing.
 
 **Tab 2 — Germline Confirmation**
-Enter a gene and variant (cDNA notation) to get a recommendation on germline confirmation of the tumour variant — RECOMMENDED or NOT REQUIRED — based on the OCTANE solid-tumour flowchart (informed by ESMO 2022, ASCO 2024 and CCO).
+Enter a gene and variant (cDNA notation) to get a recommendation on germline confirmation of the tumour variant — RECOMMENDED or NOT REQUIRED — based on the TIGER solid-tumour flowchart (informed by ESMO 2022, ASCO 2024 and CCO).
 
 **Tab 3 — Local Workflow**
 See the solid-tumour decision tree and edit it to match local criteria: add or remove genes, set or remove conditions for a gene, change the age cutoff or Box A. Run variants against your version; results and the PDF show which workflow was used and how it differs from the original. Save workflows on your computer (in the browser, with one as the default) or download them as a file to keep or share, and reset to the original at any time. No account needed, and nothing is sent anywhere.

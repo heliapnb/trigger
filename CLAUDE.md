@@ -4,7 +4,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-OctaneWeb is a clinical decision support web application (v2.1) for hereditary cancer / HCT (Hematopoietic Cell Transplantation) workflows. It is a static site with no build step — plain HTML, CSS, and JavaScript split across multiple files.
+TIGER (Tumour Informed Germline Evaluation Recommendations) is a clinical decision support web application (v2.1) for hereditary cancer / HCT (Hematopoietic Cell Transplantation) workflows. It is a static site with no build step — plain HTML, CSS, and JavaScript split across multiple files.
+
+The tool was called OCTANE until December 2026. The old name remains on purpose in the
+repo name and live URL, and in the workflow file `format` values and `localStorage` keys
+(`octane…`): changing those would break shared links, saved workflows and downloaded files.
+Everything users see says TIGER.
 
 ## Running the App
 
@@ -81,7 +86,7 @@ Key functions:
 ### Tab 2 — Solid Tumour Variants, Germline Confirmation (`js/germline.js`)
 
 Takes gene + cDNA variants, looks each up in ClinVar, and returns RECOMMENDED /
-REFER TO CLINICAL JUDGEMENT (NF1 only) / NOT REQUIRED by walking the **OCTANE solid-tumour flowchart** (source:
+REFER TO CLINICAL JUDGEMENT (NF1 only) / NOT REQUIRED by walking the **TIGER solid-tumour flowchart** (source:
 `OCTANE criteria/OCTANE flowchart.pptx`, outside this repo): P/LP tumour variant →
 main gene list or known founder variant → age-dependent genes (≤30y, then Box A
 or clinical suspicion) → any other clinical suspicion. CCO eligibility is not
