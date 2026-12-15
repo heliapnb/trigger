@@ -6,10 +6,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 TIGER (Tumour Informed Germline Evaluation Recommendations) is a clinical decision support web application (v2.1) for hereditary cancer / HCT (Hematopoietic Cell Transplantation) workflows. It is a static site with no build step — plain HTML, CSS, and JavaScript split across multiple files.
 
-The tool was called OCTANE until December 2026. The old name remains on purpose in the
-repo name and live URL, and in the workflow file `format` values and `localStorage` keys
-(`octane…`): changing those would break shared links, saved workflows and downloaded files.
-Everything users see says TIGER.
+The tool was called OCTANE until December 2026. The repo (then
+`octaneweb`) and live URL were renamed too. The old name remains on purpose in the
+workflow file `format` values and `localStorage` keys (`octane…`): changing those would
+break saved workflows and downloaded files. Everything users see says TIGER.
 
 ## Running the App
 
@@ -23,7 +23,7 @@ python3 -m http.server 8000
 ## Deployment / Publishing
 
 The repo is **public**. The live app is served by GitHub Pages from the `live`
-branch at **https://heliapnb.github.io/octaneweb/**.
+branch at **https://heliapnb.github.io/tiger/**.
 
 - **All work happens on `main`.** Commit there as normal; pushing `main` does
   *not* change the live site.
