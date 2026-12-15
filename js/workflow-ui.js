@@ -779,6 +779,9 @@ registerWorkflowKind('solid', {
 // The solid-tumour editor below reads its state through these names
 const wfState = WF.solid.state;
 const draftList = kind => kind === 'main' ? wfState.draft.mainList : wfState.draft.ageList;
+const originalEntry = (kind, gene) =>
+    (kind === 'main' ? originalWorkflow().mainList : originalWorkflow().ageList).find(e => e.gene === gene);
+const sortList = list => list.sort((a, b) => a.gene.localeCompare(b.gene));
 
 initVariantInput('local');
 renderWorkflowTab();
