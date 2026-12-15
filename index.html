@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-CA">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -102,6 +102,17 @@
       transition: all 0.15s;
       white-space: nowrap;
     }
+    /* EN | FR switch (header and disclaimer) */
+    .o-lang { display: inline-flex; border: 1px solid var(--border); }
+    .o-lang button {
+      background: transparent; border: none; padding: 8px 12px; cursor: pointer;
+      font-family: var(--font-display); font-size: 12px; font-weight: 600;
+      letter-spacing: 0.1em; color: var(--mute);
+    }
+    .o-lang button + button { border-left: 1px solid var(--border); }
+    .o-lang button:hover { color: var(--ink); }
+    .o-lang button.on { background: var(--ink); color: white; }
+    .o-disclaimer-head .o-lang { background: white; margin-top: 10px; }
     .o-print-btn:hover {
       background: var(--ink);
       color: white;
@@ -431,6 +442,7 @@
     }
     .o-btn-row {
       display: flex;
+      flex-wrap: wrap;  /* French labels are longer */
       gap: 10px;
       margin-top: 12px;
     }
@@ -1375,7 +1387,7 @@
     }
     .o-wf-editbar-row { display: flex; gap: 14px; align-items: flex-end; flex-wrap: wrap; }
     .o-wf-namefield { flex: 1; min-width: 220px; display: flex; flex-direction: column; }
-    .o-wf-editbar-btns { display: flex; gap: 8px; }
+    .o-wf-editbar-btns { flex-wrap: wrap; display: flex; gap: 8px; }
     .o-wf-editbar .o-hint { margin: 0; }
     .o-wf-input {
       width: 100%;
@@ -1710,6 +1722,7 @@
       .o-side,
       .o-side-backdrop,
       .o-menu-btn,
+      .o-lang,
       .o-print-btn,
       .o-input-row,
       #searchResults,
@@ -1819,6 +1832,10 @@
   </div>
   <div class="o-header-right">
     <div class="o-print-date" id="printDate"></div>
+    <div class="o-lang" data-lang-switch role="group" aria-label="Language / Langue">
+      <button type="button" data-lang="en" class="on" aria-pressed="true" onclick="I18N.setLang('en')" lang="en" title="English">EN</button>
+      <button type="button" data-lang="fr" aria-pressed="false" onclick="I18N.setLang('fr')" lang="fr" title="Français">FR</button>
+    </div>
     <button onclick="window.print()" class="o-print-btn" title="Save the current results as a PDF">Save as PDF</button>
   </div>
 </header>
@@ -2274,6 +2291,10 @@
   <div class="o-disclaimer">
     <div class="o-disclaimer-head">
       <div class="o-disclaimer-title" id="disclaimerTitle">Prototype: Not for Clinical Use</div>
+      <div class="o-lang" data-lang-switch role="group" aria-label="Language / Langue">
+        <button type="button" data-lang="en" class="on" aria-pressed="true" onclick="I18N.setLang('en')" lang="en" title="English">EN</button>
+        <button type="button" data-lang="fr" aria-pressed="false" onclick="I18N.setLang('fr')" lang="fr" title="Français">FR</button>
+      </div>
     </div>
     <div class="o-disclaimer-body">
       <p>This tool is an <strong>unvalidated prototype</strong> made available for evaluation and feedback only. It has not been approved or endorsed by Ontario Health – Cancer Care Ontario.</p>
@@ -2296,5 +2317,8 @@
 <script src="js/workflow-ui.js"></script>
 <script src="js/heme-workflow-ui.js"></script>
 <script src="js/app.js"></script>
+<!-- French version: text in fr.js, switching in i18n.js (must load last) -->
+<script src="js/fr.js"></script>
+<script src="js/i18n.js"></script>
 </body>
 </html>
