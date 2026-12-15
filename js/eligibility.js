@@ -127,7 +127,8 @@ const dxCategoryTitles = {
     "AshkenaziJewish": "Ashkenazi Jewish panel — for patients who do not meet any of the criteria above"
 };
 
-// CCO notes shown under a group's criteria (guidance, not criteria)
+// CCO notes shown under a group's criteria (guidance, not criteria). notFor lists
+// diagnoses in the section that the note's own wording does not cover.
 const dxCategoryNotes = {
     "SoftTissue": [
         {
@@ -136,7 +137,8 @@ const dxCategoryNotes = {
         },
         {
             label: "If the patient is under 18 (pediatric)",
-            text: "In the pediatric context, consider ordering a combination of panels and/or single genes (e.g., GIST, Schwannomatosis, Rhabdoid Panels) or the Comprehensive Panel for specific non-rhabdomyosarcoma soft tissue sarcomas."
+            text: "In the pediatric context, consider ordering a combination of panels and/or single genes (e.g., GIST, Schwannomatosis, Rhabdoid Panels) or the Comprehensive Panel for specific non-rhabdomyosarcoma soft tissue sarcomas.",
+            notFor: ["Rhabdomyosarcoma", "Osteosarcoma"]
         }
     ]
 };
@@ -394,6 +396,6 @@ function getCriteriaGroups(dx) {
         key,
         title: dxAlsoCheckTitles[dx]?.[key] || dxCategoryTitles[key],
         criteria: dxCategories[key],
-        notes: dxCategoryNotes[key] || []
+        notes: (dxCategoryNotes[key] || []).filter(n => !n.notFor?.includes(dx))
     }));
 }
