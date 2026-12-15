@@ -129,10 +129,16 @@ const dxCategoryTitles = {
 
 // CCO notes shown under a group's criteria (guidance, not criteria)
 const dxCategoryNotes = {
-    "SoftTissue": {
-        label: "If the patient is under 18 (pediatric)",
-        text: "In the pediatric context, consider ordering a combination of panels and/or single genes (e.g., GIST, Schwannomatosis, Rhabdoid Panels) or the Comprehensive Panel for specific non-rhabdomyosarcoma soft tissue sarcomas."
-    }
+    "SoftTissue": [
+        {
+            label: "Referral to clinical genetics",
+            text: "A separate referral to clinical genetics may be required for broader assessment and genetic testing for children with a sarcoma. Patients with syndromic presentations may require a physical exam by a clinical geneticist or physician with specialized training in genetics. Alternative testing may be prioritized based on genetics assessment (e.g., single gene testing, genome-wide sequencing)."
+        },
+        {
+            label: "If the patient is under 18 (pediatric)",
+            text: "In the pediatric context, consider ordering a combination of panels and/or single genes (e.g., GIST, Schwannomatosis, Rhabdoid Panels) or the Comprehensive Panel for specific non-rhabdomyosarcoma soft tissue sarcomas."
+        }
+    ]
 };
 
 // Each diagnosis's main section. Sections that also apply are in dxAlsoCheck.
@@ -388,6 +394,6 @@ function getCriteriaGroups(dx) {
         key,
         title: dxAlsoCheckTitles[dx]?.[key] || dxCategoryTitles[key],
         criteria: dxCategories[key],
-        note: dxCategoryNotes[key]
+        notes: dxCategoryNotes[key] || []
     }));
 }
