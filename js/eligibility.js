@@ -1,4 +1,10 @@
 // --- ELIGIBILITY DATA (Hereditary Cancer Testing Eligibility Criteria v4.0, June 2026) ---
+// Criteria that apply to cancers in more than one section of v4.0 (see dxAlsoCheck)
+const CRIT_MMR_DEFICIENT = "Mismatch repair (MMR) deficient tumour (any age): MSH2, MSH6, or isolated PMS2 IHC-deficient Lynch tumour (excluding sebaceous neoplasm); OR MLH1 ± PMS2 IHC-deficient Lynch tumour with unmethylated MLH1 promoter (for colorectal tumours, also absence of BRAF V600E)";
+const CRIT_AMSTERDAM = "Amsterdam I/II family: ≥ 3 affected FDR/SDR with colorectal, endometrial, small bowel, ureter, or renal pelvis cancer over two successive generations, ≥ 1 diagnosed under 50y, and ≥ 1 an FDR of the other two";
+const CRIT_DGC_AND_LBC = "Both diffuse gastric cancer (DGC) and lobular breast cancer, diagnosed ≤ 70y";
+const CRIT_GASTRIC_FAMILY = "Family history: ≥ 2 FDR/SDR with gastric cancer (any age), ≥ 1 confirmed DGC; OR ≥ 1 FDR/SDR with DGC (any age) plus ≥ 1 FDR/SDR with lobular breast cancer ≤ 70y in different family members on the same side; OR ≥ 2 FDR/SDR with lobular breast cancer ≤ 50y; OR ≥ 3 FDR/SDR with gastric cancer (any type)";
+
 const dxCategories = {
     // General Criteria for All Disease Sites — apply to any hereditary cancer
     // syndrome / test, not tied to a specific tumour type (v4.0, criteria 1–8).
@@ -28,17 +34,17 @@ const dxCategories = {
     "Lynch": [
         "Personal history of colorectal cancer ≤ 50y",
         "Personal history of endometrial cancer ≤ 50y",
-        "Mismatch repair (MMR) deficient tumour (any age): MSH2, MSH6, or isolated PMS2 IHC-deficient Lynch tumour (excluding sebaceous neoplasm); OR MLH1 ± PMS2 IHC-deficient Lynch tumour with unmethylated MLH1 promoter (for colorectal tumours, also absence of BRAF V600E)",
+        CRIT_MMR_DEFICIENT,
         "MMR IHC-deficient sebaceous neoplasm plus ≥ 1 of: diagnosis ≤ 60y; ≥ 2 primary sebaceous neoplasms; or personal and/or family history (FDR/SDR) of a Lynch-associated cancer",
-        "Amsterdam I/II family: ≥ 3 affected FDR/SDR with colorectal, endometrial, small bowel, ureter, or renal pelvis cancer over two successive generations, ≥ 1 diagnosed under 50y, and ≥ 1 an FDR of the other two",
+        CRIT_AMSTERDAM,
         "Suspicious extracolonic tumour: cribriform-morular variant of papillary thyroid cancer; hepatoblastoma; desmoid ≤ 40y; or retinal pigment epithelium (RPE) hamartomas associated with FAP",
         "Personal history of polyps with relevant additional risk factors — polyp histology must be confirmed by pathology. <a href='#' onclick='showPolyposisTable();return false;' style='text-decoration:underline;font-weight:600;'>View the full polyposis criteria table →</a>"
     ],
     "Gastric": [
         "Diagnosis ≤ 50y of gastric adenocarcinoma, gastroesophageal junction adenocarcinoma, gastric in situ signet ring cells, or gastric pagetoid spread of signet ring cells",
-        "Both diffuse gastric cancer (DGC) and lobular breast cancer, diagnosed ≤ 70y",
+        CRIT_DGC_AND_LBC,
         "DGC (any age) with Māori ancestry, OR a personal or family history of cleft lip/palate",
-        "Family history: ≥ 2 FDR/SDR with gastric cancer (any age), ≥ 1 confirmed DGC; OR ≥ 1 FDR/SDR with DGC (any age) plus ≥ 1 FDR/SDR with lobular breast cancer ≤ 70y in different family members on the same side; OR ≥ 2 FDR/SDR with lobular breast cancer ≤ 50y; OR ≥ 3 FDR/SDR with gastric cancer (any type)"
+        CRIT_GASTRIC_FAMILY
     ],
     "Renal": [
         "Renal tumour with ≥ 1 of: bilateral or multifocal disease; diagnosis ≤ 45y; ≥ 1 FDR/SDR with a renal tumour; non-clear cell pathology (papillary, chromophobe, oncocytic, hybrid); evidence of syndromic presentation (e.g. seizures, pneumothorax); or personal/family history of associated tumours (e.g. hemangioblastoma, leiomyomas, angiomyolipomas)"
@@ -90,15 +96,45 @@ const dxCategories = {
         "Neuroblastic tumour (neuroblastoma, ganglioneuroblastoma, or ganglioneuroma) with ≥ 1 of: bilateral or multifocal disease; or a FDR/SDR with a neuroblastic tumour",
         "Neuroblastic tumour with features consistent with Noonan syndrome or other RASopathies, NF1, or Weaver syndrome",
         "Neuroblastic tumour with ≥ 1 of: Hirschsprung disease or unexplained significant constipation; or congenital central hypoventilation syndrome or sleep apnea requiring ventilation aids"
+    ],
+    // Parts of other sections that also apply to a diagnosis — used by dxAlsoCheck only
+    "LynchAssociated": [CRIT_MMR_DEFICIENT, CRIT_AMSTERDAM],
+    "GastricLobular": [CRIT_DGC_AND_LBC, CRIT_GASTRIC_FAMILY],
+    "AshkenaziJewish": [
+        "Ashkenazi Jewish descent (≥ 1 grandparent of Ashkenazi Jewish descent on the side of the family with a cancer history) with a personal history of breast, prostate, or colorectal cancer and/or GI polyposis at any age"
     ]
 };
 
+// Heading shown above each group of criteria (the v4.0 section names)
+const dxCategoryTitles = {
+    "General": "General criteria for all disease sites",
+    "BreastOvarianProstateBiliaryPancreatic": "Hereditary breast, ovarian, prostate, biliary tract, and pancreatic cancers",
+    "Lynch": "Hereditary colorectal cancer / polyposis and associated cancers (including Lynch syndrome)",
+    "Gastric": "Hereditary gastric cancer",
+    "Renal": "Hereditary renal tumour syndromes",
+    "GIST": "Hereditary gastrointestinal stromal tumours",
+    "Melanoma": "Hereditary melanoma",
+    "Pheo_Para": "Hereditary pheochromocytoma and paraganglioma",
+    "MTC": "Medullary thyroid cancer (local addition — not in the CCO v4.0 document)",
+    "CNS": "Hereditary central nervous system tumour syndromes",
+    "Lung": "Hereditary lung cancer",
+    "SoftTissue": "Hereditary sarcomas",
+    "Medulloblastoma": "Hereditary medulloblastoma",
+    "Nephroblastoma": "Hereditary nephroblastoma (Wilms tumour)",
+    "Neuroblastoma": "Hereditary neuroblastoma",
+    "LynchAssociated": "Lynch syndrome — criteria that also apply to this tumour type",
+    "GastricLobular": "Hereditary gastric cancer — criteria that also apply to lobular breast cancer",
+    "AshkenaziJewish": "Ashkenazi Jewish panel — for patients who do not meet any of the criteria above"
+};
+
+// Each diagnosis's main section. Sections that also apply are in dxAlsoCheck.
 const dxMapping = {
     // General criteria that apply across all disease sites
     "General Criteria — All Disease Sites": "General",
     // Hereditary Breast, Ovarian, Prostate, Biliary Tract, and Pancreatic Cancers
     // (all share the one merged v4.0 criteria list)
     "Breast Adenocarcinoma": "BreastOvarianProstateBiliaryPancreatic",
+    "Lobular Breast Cancer": "BreastOvarianProstateBiliaryPancreatic",
     "Ovarian Serous Carcinoma": "BreastOvarianProstateBiliaryPancreatic",
     "Fallopian Tube Cancer": "BreastOvarianProstateBiliaryPancreatic",
     "Peritoneal Cancer": "BreastOvarianProstateBiliaryPancreatic",
@@ -108,8 +144,7 @@ const dxMapping = {
     "Cholangiocarcinoma": "BreastOvarianProstateBiliaryPancreatic",
     "Gallbladder Cancer": "BreastOvarianProstateBiliaryPancreatic",
     "Biliary Tract Cancer": "BreastOvarianProstateBiliaryPancreatic",
-    // Gastric (incl. lobular breast / diffuse gastric)
-    "Lobular Breast Cancer": "Gastric",
+    // Gastric
     "Diffuse Gastric Cancer": "Gastric",
     "Gastric Adenocarcinoma": "Gastric",
     "Gastroesophageal Junction Adenocarcinoma": "Gastric",
@@ -156,6 +191,47 @@ const dxMapping = {
     "Ganglioneuroma": "Neuroblastoma"
 };
 
+// Other v4.0 sections whose criteria the same cancer can meet. Shown as extra groups
+// under the main section, so no route to eligibility is missed.
+//  - LynchAssociated: tumour types v4.0 Appendix C lists as Lynch syndrome cancers
+//    (gastric, GEJ, pancreas, hepatobiliary, ovarian, high-grade glioma, sarcoma…)
+//  - GastricLobular: lobular breast cancer is named in the gastric criteria. Also shown
+//    for Breast Adenocarcinoma, whose synonyms include invasive lobular carcinoma.
+//  - AshkenaziJewish: v4.0 names breast, prostate and colorectal cancer / GI polyposis
+//  - CNS: a medulloblastoma is also a brain tumour
+const dxAlsoCheck = {
+    "Breast Adenocarcinoma": ["GastricLobular", "AshkenaziJewish"],
+    "Lobular Breast Cancer": ["GastricLobular", "AshkenaziJewish"],
+    "Prostate Cancer": ["AshkenaziJewish"],
+    "Colon Adenocarcinoma": ["AshkenaziJewish"],
+    "Colorectal Cancer": ["AshkenaziJewish"],
+    "Ovarian Serous Carcinoma": ["LynchAssociated"],
+    "Pancreatic Duct Adenocarcinoma": ["LynchAssociated"],
+    "Pancreatic Adenocarcinoma": ["LynchAssociated"],
+    "Cholangiocarcinoma": ["LynchAssociated"],
+    "Gallbladder Cancer": ["LynchAssociated"],
+    "Biliary Tract Cancer": ["LynchAssociated"],
+    "Diffuse Gastric Cancer": ["LynchAssociated"],
+    "Gastric Adenocarcinoma": ["LynchAssociated"],
+    "Gastroesophageal Junction Adenocarcinoma": ["LynchAssociated"],
+    "Glioblastoma": ["LynchAssociated"],
+    "Glioma": ["LynchAssociated"],
+    "Brain Tumour": ["LynchAssociated"],
+    "Soft Tissue Sarcoma": ["LynchAssociated"],
+    "Leiomyosarcoma": ["LynchAssociated"],
+    "Rhabdomyosarcoma": ["LynchAssociated"],
+    "Liposarcoma": ["LynchAssociated"],
+    "Osteosarcoma": ["LynchAssociated"],
+    "Medulloblastoma": ["CNS"]
+};
+
+// Headings that need different wording for a particular diagnosis
+const dxAlsoCheckTitles = {
+    "Breast Adenocarcinoma": { "GastricLobular": "Hereditary gastric cancer — criteria that also apply if the breast cancer is lobular" },
+    "Glioma": { "LynchAssociated": "Lynch syndrome — criteria that also apply if this is a high-grade glioma" },
+    "Brain Tumour": { "LynchAssociated": "Lynch syndrome — criteria that also apply if this is a high-grade glioma" }
+};
+
 // --- SEARCH SYNONYMS ---
 // Everyday terms, abbreviations, and clinical shorthand that should surface a
 // diagnosis even when they do not appear in its name. Reviewed clinically —
@@ -163,24 +239,24 @@ const dxMapping = {
 const dxSynonyms = {
     "General Criteria — All Disease Sites": ["general criteria", "all disease sites", "any cancer", "any tumour", "known familial variant", "relative with variant", "cascade testing", "risk model", "systemic therapy", "clinical judgement", "tumour detected variant"],
 
-    "Breast Adenocarcinoma": ["breast cancer", "idc", "invasive ductal carcinoma", "ductal carcinoma", "dcis", "ductal carcinoma in situ", "ilc", "invasive lobular carcinoma", "invasive carcinoma of no special type", "triple negative breast cancer", "triple negative", "tnbc", "male breast cancer", "breast"],
+    "Breast Adenocarcinoma": ["breast cancer", "idc", "invasive ductal carcinoma", "ductal carcinoma", "dcis", "ductal carcinoma in situ", "ilc", "invasive lobular carcinoma", "invasive carcinoma of no special type", "triple negative breast cancer", "triple negative", "tnbc", "male breast cancer", "breast", "ashkenazi jewish"],
     "Ovarian Serous Carcinoma": ["ovarian cancer", "epithelial ovarian cancer", "high grade serous carcinoma", "hgsoc", "ovary"],
     "Fallopian Tube Cancer": ["fallopian tube carcinoma", "serous tubal intraepithelial carcinoma", "stic"],
     "Peritoneal Cancer": ["primary peritoneal cancer", "peritoneum"],
-    "Prostate Cancer": ["prostate adenocarcinoma", "metastatic prostate cancer", "high risk prostate cancer"],
+    "Prostate Cancer": ["prostate adenocarcinoma", "metastatic prostate cancer", "high risk prostate cancer", "ashkenazi jewish"],
     "Pancreatic Duct Adenocarcinoma": ["pdac", "pancreatic cancer", "exocrine pancreatic cancer", "pancreas"],
     "Pancreatic Adenocarcinoma": ["pancreatic cancer", "exocrine pancreatic cancer", "pancreas"],
     "Cholangiocarcinoma": ["bile duct cancer", "biliary tract cancer", "intrahepatic cholangiocarcinoma"],
     "Gallbladder Cancer": ["biliary tract cancer", "gall bladder"],
     "Biliary Tract Cancer": ["bile duct cancer", "cholangiocarcinoma", "gallbladder cancer"],
 
-    "Lobular Breast Cancer": ["invasive lobular carcinoma", "ilc", "lobular carcinoma"],
+    "Lobular Breast Cancer": ["invasive lobular carcinoma", "ilc", "lobular carcinoma", "ashkenazi jewish"],
     "Diffuse Gastric Cancer": ["dgc", "hereditary diffuse gastric cancer", "hdgc", "signet ring cell carcinoma", "stomach cancer"],
     "Gastric Adenocarcinoma": ["stomach cancer", "gastric cancer"],
     "Gastroesophageal Junction Adenocarcinoma": ["gej adenocarcinoma", "oesophagogastric junction", "esophagogastric junction", "cardia"],
 
-    "Colon Adenocarcinoma": ["bowel cancer", "colon cancer", "large bowel cancer", "crc"],
-    "Colorectal Cancer": ["bowel cancer", "colon cancer", "rectal cancer", "large bowel cancer", "crc", "lynch syndrome", "mismatch repair deficient", "mmr deficient", "msi high", "polyposis", "familial adenomatous polyposis", "fap", "adenomas", "juvenile polyposis", "peutz jeghers", "serrated polyps", "sessile serrated", "fundic gland polyps", "hamartoma", "amsterdam criteria"],
+    "Colon Adenocarcinoma": ["bowel cancer", "colon cancer", "large bowel cancer", "crc", "ashkenazi jewish"],
+    "Colorectal Cancer": ["bowel cancer", "colon cancer", "rectal cancer", "large bowel cancer", "crc", "lynch syndrome", "mismatch repair deficient", "mmr deficient", "msi high", "polyposis", "familial adenomatous polyposis", "fap", "adenomas", "juvenile polyposis", "peutz jeghers", "serrated polyps", "sessile serrated", "fundic gland polyps", "hamartoma", "amsterdam criteria", "ashkenazi jewish"],
     "Endometrial Cancer": ["uterine cancer", "womb cancer", "endometrial carcinoma", "endometrium"],
     "Sebaceous Neoplasm": ["sebaceous adenoma", "sebaceous carcinoma", "muir torre syndrome"],
     "Small Bowel Cancer": ["small intestine cancer", "duodenal cancer"],
@@ -274,7 +350,8 @@ function searchDiagnoses(query) {
         });
         if (best) { scored.push({ dx, score: best.score, len: -best.len }); return; }
 
-        // 7: the criteria text itself
+        // 7: the criteria text of the main section (not the also-check groups, which
+        // would list unrelated cancers for searches like "colorectal")
         if (normalizeSearchText(getCriteriaForDx(dx).join(' ')).includes(q)) {
             scored.push({ dx, score: 7, len: 0 });
         }
@@ -284,7 +361,21 @@ function searchDiagnoses(query) {
     return scored.map(r => r.dx);
 }
 
+// The criteria of a diagnosis's main section
 function getCriteriaForDx(dx) {
-    const cat = dxMapping[dx];
-    return dxCategories[cat] || [];
+    return dxCategories[dxMapping[dx]] || [];
+}
+
+// Every group of criteria a diagnosis can meet: its main section, then any other
+// section it appears in, then the general criteria, which apply to every cancer.
+function getCriteriaGroups(dx) {
+    const main = dxMapping[dx];
+    if (!main) return [];
+    const keys = [main, ...(dxAlsoCheck[dx] || [])];
+    if (main !== "General") keys.push("General");
+    return keys.map(key => ({
+        key,
+        title: dxAlsoCheckTitles[dx]?.[key] || dxCategoryTitles[key],
+        criteria: dxCategories[key]
+    }));
 }

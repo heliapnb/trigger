@@ -31,21 +31,27 @@ document.addEventListener('mousedown', (e) => {
 });
 
 function selectDx(dx) {
-    const qs = getCriteriaForDx(dx);
     document.getElementById('eligibilityQuestionnaire').classList.remove('hidden');
     document.getElementById('eligTitle').textContent = dx;
     sRes.classList.add('hidden');
     sInput.value = '';
 
-    const items = qs.map(q => `<li>${q}</li>`).join('');
+    // Every section this cancer appears in, each under its own heading. The general
+    // criteria apply to any cancer, so they are there too but start folded.
+    const groups = getCriteriaGroups(dx).map(g => {
+        const list = `<ul class="o-crit">${g.criteria.map(q => `<li>${q}</li>`).join('')}</ul>`;
+        return g.key === 'General' && dxMapping[dx] !== 'General'
+            ? `<details class="o-crit-group o-crit-general"><summary>General criteria — apply to any cancer (${g.criteria.length})</summary>${list}</details>`
+            : `<div class="o-crit-group"><h3 class="o-crit-title">${g.title}</h3>${list}</div>`;
+    }).join('');
 
     const container = document.getElementById('eligQuestions');
     container.className = 'fade-in';
     container.innerHTML = `
         <div class="o-crit-label">CCO eligibility criteria for this diagnosis</div>
-        <ul class="o-crit">${items}</ul>
+        ${groups}
         <div class="o-q">
-            <p class="o-q-prompt">Does this case meet one or more of the above criteria?</p>
+            <p class="o-q-prompt">Does this case meet one or more of the above criteria, in any section?</p>
             <div class="o-yn">
                 <button id="eligYesBtn" onclick="setEligAnswer('yes')" class="o-yn-btn">Yes</button>
                 <button id="eligNoBtn" onclick="setEligAnswer('no')" class="o-yn-btn">No</button>
@@ -79,7 +85,7 @@ function calcElig(val) {
         result.className = 'o-verdict is-danger fade-in';
         result.innerHTML = `
             <span class="o-verdict-badge">Not Met</span>
-            <span class="o-verdict-text">Does not meet CCO criteria for this diagnosis.</span>`;
+            <span class="o-verdict-text">Does not meet any of the criteria listed for this diagnosis.</span>`;
     }
 }
 

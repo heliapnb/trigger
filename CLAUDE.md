@@ -74,13 +74,19 @@ confirms eligibility). Based on **Hereditary Cancer Testing Eligibility Criteria
 v4.0 (June 2026)**.
 
 Key data objects:
-- `dxMapping` — 46 diagnoses mapped to 14 categories
+- `dxMapping` — each diagnosis's main category
+- `dxAlsoCheck` — other sections the same cancer can meet (e.g. lobular breast →
+  gastric; Lynch-associated tumours per v4.0 Appendix C; Ashkenazi Jewish panel).
+  When adding a diagnosis or criterion, check every v4.0 section that names it, so no
+  route to eligibility is missed
 - `dxCategories` — criteria list per category (breast/ovarian/prostate/biliary/
   pancreatic share one merged list, mirroring v4.0)
 - `dxSynonyms` — everyday terms and abbreviations for search
 
 Key functions:
-- `searchDiagnoses()` — ranks matches: name → synonym → criteria text
+- `searchDiagnoses()` — ranks matches: name → synonym → main-section criteria text
+- `getCriteriaGroups()` — main section + `dxAlsoCheck` sections + general criteria
+  (folded), each shown under its own heading
 - `selectDx()` / `calcElig()` (in `ui.js`) — render criteria and the verdict
 
 ### Tab 2 — Solid Tumour Variants, Germline Confirmation (`js/germline.js`)

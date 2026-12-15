@@ -506,6 +506,17 @@
     .o-crit {
       list-style: none;
     }
+    .o-crit-group { margin-top: 18px; }
+    .o-crit-title, .o-crit-general summary {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.4;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .o-crit-general summary { cursor: pointer; }
     .o-crit li {
       display: flex;
       align-items: flex-start;
@@ -2024,7 +2035,7 @@
       </details>
       <details class="o-faq">
         <summary>Does the patient need to meet every criterion listed?</summary>
-        <p>No. Meeting any one of the listed criteria is enough.</p>
+        <p>No. Meeting any one of the listed criteria, in any section, is enough. The one exception is the Ashkenazi Jewish panel section, which is for patients who don’t meet any of the other criteria.</p>
       </details>
       <details class="o-faq">
         <summary>Is every criterion in this tab from the CCO document?</summary>
@@ -2138,7 +2149,7 @@
       <h4 class="o-page-h4">CCO Eligibility Criteria</h4>
       <ol class="o-steps">
         <li>Type the patient’s primary diagnosis. Everyday terms and abbreviations work (for example “bowel cancer” or “TNBC”).</li>
-        <li>Choose the diagnosis from the list to see its criteria.</li>
+        <li>Choose the diagnosis from the list to see its criteria. If the cancer appears in more than one section of the CCO document, every section that applies is shown, each under its own heading. The general criteria, which apply to any cancer, can be opened at the bottom of the list.</li>
         <li>Answer <strong>Yes</strong> if the patient meets <em>any one</em> of the criteria, or <strong>No</strong> if they meet none.</li>
         <li>If the diagnosis isn’t listed, use <strong>General Criteria — All Disease Sites</strong>.</li>
       </ol>
