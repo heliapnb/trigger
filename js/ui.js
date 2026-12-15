@@ -424,6 +424,13 @@ function showPolyposisTable() {
 }
 
 
+// ─── FOUNDER VARIANTS UI ─────────────────────────────────────────────────────
+
+document.getElementById('founderRows').innerHTML = founderVariants.map(({ gene, variants }) =>
+    `<tr><td><span class="gene">${gene}</span></td><td>${variants.map(v => `<div class="coding">${v.replace('>', '&gt;')}</div>`).join('')}</td></tr>`
+).join('');
+
+
 // ─── GERMLINE UI ─────────────────────────────────────────────────────────────
 
 // The variant input, cards and results below serve two tabs: the original Solid

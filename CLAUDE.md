@@ -116,6 +116,8 @@ Key data objects:
   the age criterion); `boxA` — their any-age contexts
 - `otherGenes` — autocomplete/italics only; no special rules
 - `Q_*` — shared flowchart questions
+- `founderVariants` — the founder list from the flowchart file, shown in the Founder
+  Variants tab (`sec-founder`) for reference only; variants are not matched against it
 - `REFS` — sources (ESMO 2022, CCO v4.0, ASCO 2024, UKCGG/CanVIG 2026). Each
   recommendation cites only the guidelines that cover it: `ALL_SOURCES` by
   default, per-gene `refs` overrides, `ageGeneRefs`, `BRAIN_REFS`, and

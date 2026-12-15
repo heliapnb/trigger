@@ -149,6 +149,23 @@ const otherGenes = [
 const allGenes = [...new Set([...Object.keys(mainGenes), ...ageGenes, ...otherGenes])].sort();
 
 // Flowchart questions shared across genes
+// Known founder variants, as listed in the flowchart file (slide 2). Shown in the
+// Founder Variants tab for reference; the flowchart asks the question, nothing is matched
+// automatically. The MUTYH list holds both numberings of the same two variants
+// (c.452A>G = c.536A>G, c.1103G>A = c.1187G>A, depending on the transcript).
+const founderVariants = [
+    { gene: 'APC',    variants: ['c.3920T>A'] },
+    { gene: 'BRCA1',  variants: ['c.68_69delAG', 'c.5266dupC'] },
+    { gene: 'BRCA2',  variants: ['c.5946delT'] },
+    { gene: 'CHEK2',  variants: ['c.1100delC', 'c.1283C>T'] },
+    { gene: 'HOXB13', variants: ['c.251G>A'] },
+    { gene: 'MSH2',   variants: ['c.1906G>C'] },
+    { gene: 'MSH6',   variants: ['c.3959_3962delCAAG'] },
+    { gene: 'MUTYH',  variants: ['c.452A>G', 'c.1187G>A', 'c.536A>G', 'c.1103G>A'] },
+    { gene: 'TERT',   variants: ['c.-57T>G'] },
+    { gene: 'TP53',   variants: ['c.1010G>A'] }
+];
+
 const Q_FOUNDER   = { key: 'founder', title: 'Founder variant', prompt: 'Is this a known founder variant?' };
 const Q_AGE       = { key: 'age30', title: 'Age at diagnosis', prompt: 'Was the patient 30 years old or younger at the time of this diagnosis?' };
 const Q_BRAIN     = { key: 'brain', title: 'Tumour type: TP53', prompt: 'Is this a brain tumour?', note: 'ESMO: brain tumours may be excluded from germline confirmation of TP53 tumour variants (also ASCO 2024; UKCGG 2026 notes a low germline conversion rate for TP53 in brain tumours).' };
