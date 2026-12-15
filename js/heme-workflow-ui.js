@@ -12,12 +12,12 @@ const hemeLeafLabels = { panel: 'Testing recommended', none: 'Testing not requir
 function hemeWorkflowLabelHtml(wf) {
     const diffs = hemeWorkflowDifferences(wf);
     if (!diffs.length) {
-        return `<div class="o-wf-label">Workflow: <strong>${ORIGINAL_HEME_NAME}</strong> — the built-in hematologic flowcharts, unchanged.</div>`;
+        return `<div class="o-wf-label">Workflow: <strong>${ORIGINAL_HEME_NAME}</strong> (the built-in hematologic flowcharts, unchanged).</div>`;
     }
     const shown = diffs.slice(0, 8).map(d => `<li>${escHtml(d)}</li>`).join('');
     const more = diffs.length > 8 ? `<li>…and ${diffs.length - 8} more (see the decision trees).</li>` : '';
     return `<div class="o-wf-label is-custom">
-        Workflow: <strong>${escHtml(wf.name)}</strong> — custom local workflow${wf.edited ? `, edited ${fmtDate(wf.edited)}` : ''}.
+        Workflow: <strong>${escHtml(wf.name)}</strong> (custom local workflow${wf.edited ? `, edited ${fmtDate(wf.edited)}` : ''}).
         ${plural(diffs.length, 'difference')} from the built-in hematologic flowcharts:
         <ul>${shown}${more}</ul>
     </div>`;
@@ -55,8 +55,8 @@ function hemeStepButton(dxIdx, path, label = 'Edit') {
 function hemeNodeHtml(node, dxIdx, path, editing) {
     if (node.type !== 'question') {
         const text = node.type === 'panel'
-            ? `<strong>${hemeLeafLabels.panel}:</strong> ${escHtml(node.panel)}${node.detail ? ` — ${escHtml(node.detail)}` : ''}`
-            : `<strong>${hemeLeafLabels[node.type]}</strong>${node.type === 'judgement' && node.text ? ` — ${escHtml(node.text)}` : ''}`;
+            ? `<strong>${hemeLeafLabels.panel}:</strong> ${escHtml(node.panel)}${node.detail ? ` (${escHtml(node.detail)})` : ''}`
+            : `<strong>${hemeLeafLabels[node.type]}</strong>${node.type === 'judgement' && node.text ? `: ${escHtml(node.text)}` : ''}`;
         return `<div class="o-ht-leaf is-${node.type}"><span>${text}</span>${editing ? hemeStepButton(dxIdx, path) : ''}</div>`;
     }
     const q = node.q;
@@ -94,7 +94,7 @@ function renderHemeTree() {
                     ${wfButton('Cancel', `cancelWorkflowEdit('heme')`, false, 'Discards your unapplied edits and keeps the active workflow as it was.', 'o-btn-secondary', 'o-btn')}
                 </div>
             </div>
-            <p class="o-hint">Click <strong>Edit</strong> on any question or result to change it — a result can become a new question, and a question can be replaced by a result. Changes reach Run a case only after <strong>Apply changes</strong>. The original Hematologic Malignancies section is never changed.</p>
+            <p class="o-hint">Click <strong>Edit</strong> on any question or result to change it. A result can become a new question, and a question can be replaced by a result. Changes reach Run a case only after <strong>Apply changes</strong>. The original Hematologic Malignancies section is never changed.</p>
             ${st.editErrors.length ? `<div class="o-wf-err"><ul>${st.editErrors.map(e => `<li>${escHtml(e)}</li>`).join('')}</ul></div>` : ''}
         </div>`
         : `<div class="o-wf-viewbar o-wf-noprint">
@@ -137,7 +137,7 @@ function renderHemeTree() {
                 <button class="o-chip-x" onclick="removeHemeFeature(${i})" title="Remove this finding" aria-label="Remove this finding">×</button>
             </div>`).join('')}
             <button class="o-add-btn o-wf-noprint" onclick="addHemeFeature()">+ Add finding</button></div>`
-        : `<ul class="o-wf-rules">${wf.features.map(f => `<li>${escHtml(f.label)}${f.genes.length ? ` — <em>${escHtml(f.genes.join(', '))}</em>` : ''}</li>`).join('')}</ul>`;
+        : `<ul class="o-wf-rules">${wf.features.map(f => `<li>${escHtml(f.label)}${f.genes.length ? `: <em>${escHtml(f.genes.join(', '))}</em>` : ''}</li>`).join('')}</ul>`;
 
     const unaffected = editing
         ? `<p class="o-hint">One point per line.</p><textarea class="o-wf-input" rows="7" oninput="hemeDraft().unaffected = this.value.split('\\n').map(s => s.trim()).filter(Boolean)">${escHtml(wf.unaffected.join('\n'))}</textarea>`
@@ -146,7 +146,7 @@ function renderHemeTree() {
     const diffs = hemeWorkflowDifferences(wf);
     const diffHtml = diffs.length
         ? `<ul>${diffs.map(d => `<li>${escHtml(d)}</li>`).join('')}</ul>`
-        : '<p class="o-wf-none">None — this matches the built-in hematologic flowcharts.</p>';
+        : '<p class="o-wf-none">None. This matches the built-in hematologic flowcharts.</p>';
 
     el.innerHTML = `
         ${editBar}
@@ -300,13 +300,13 @@ function renderHemeStep() {
     overlay.innerHTML = `
         <div class="o-modal" role="dialog" aria-modal="true" aria-labelledby="hwfStepTitle">
             <div class="o-modal-head">
-                <div class="o-modal-title" id="hwfStepTitle">${escHtml(dx.label)} — ${hemeStep.path ? 'edit step' : 'first step'}</div>
+                <div class="o-modal-title" id="hwfStepTitle">${escHtml(dx.label)}: ${hemeStep.path ? 'edit step' : 'first step'}</div>
                 <button class="o-modal-close" onclick="closeHemeStep()" aria-label="Close">×</button>
             </div>
             <div class="o-modal-body">
                 <div class="o-crit-label">This step is</div>
                 ${radio('question', 'A Yes/No question')}
-                ${radio('panel', 'Testing recommended — a panel')}
+                ${radio('panel', 'Testing recommended: a panel')}
                 ${radio('none', 'Testing not required')}
                 ${radio('judgement', 'Refer to clinical judgement')}
                 <div style="margin-top:14px;">${fields}</div>

@@ -19,13 +19,13 @@ const LIST_NAMES = { main: 'main gene list', age: 'age-dependent gene list' };
 const fmtDate = iso => new Date(iso).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
-// Short label for a gene chip (a custom title's "— GENE" suffix is dropped)
+// Short label for a gene chip (a custom title's ": GENE" suffix is dropped)
 function shortCondition(c, gene) {
     switch (c.type) {
         case 'tumourOnly':    return `${c.tumour} only`;
         case 'tumourExclude': return `not ${c.tumour}`;
         case 'ageMax':        return `≤${c.age} y`;
-        default:              return (c.title || 'custom question').replace(` — ${gene}`, '');
+        default:              return (c.title || 'custom question').replace(`: ${gene}`, '');
     }
 }
 
@@ -35,12 +35,12 @@ function shortCondition(c, gene) {
 function workflowLabelHtml(wf) {
     const diffs = workflowDifferences(wf);
     if (!diffs.length) {
-        return `<div class="o-wf-label">Workflow: <strong>${ORIGINAL_WORKFLOW_NAME}</strong> — the built-in TRIGGER solid-tumour flowchart, unchanged.</div>`;
+        return `<div class="o-wf-label">Workflow: <strong>${ORIGINAL_WORKFLOW_NAME}</strong> (the built-in TRIGGER solid-tumour flowchart, unchanged).</div>`;
     }
     const shown = diffs.slice(0, 8).map(d => `<li>${italicizeGenes(escHtml(d))}</li>`).join('');
     const more = diffs.length > 8 ? `<li>…and ${diffs.length - 8} more (see the decision tree).</li>` : '';
     return `<div class="o-wf-label is-custom">
-        Workflow: <strong>${escHtml(wf.name)}</strong> — custom local workflow${wf.edited ? `, edited ${fmtDate(wf.edited)}` : ''}.
+        Workflow: <strong>${escHtml(wf.name)}</strong> (custom local workflow${wf.edited ? `, edited ${fmtDate(wf.edited)}` : ''}).
         ${plural(diffs.length, 'difference')} from the built-in TRIGGER flowchart:
         <ul>${shown}${more}</ul>
     </div>`;
@@ -126,7 +126,7 @@ function renderWorkflowBar(k = 'solid') {
             : `Custom${wf.edited ? `, edited ${fmtDate(wf.edited)}` : ''} · ${plural(nDiffs, 'difference')} from the original`,
         original ? '' : (saved ? 'Saved on this computer' : 'Not saved on this computer'),
         isDefault ? 'Default on this computer' : '',
-        editing ? 'Editing — changes not applied yet' : ''
+        editing ? 'Editing (changes not applied yet)' : ''
     ].filter(Boolean).join(' · ');
 
     // `disabled` is false or the reason the button can't be used right now, which is
@@ -194,12 +194,12 @@ const TIPS = {
     save: `Keeps this workflow in this browser so you can reopen it later from “Saved on this computer”. ${STORAGE_WARNING}`,
     setDefault: `Opens this workflow automatically in this tab next time, on this browser and computer only (it is saved here first if needed). ${STORAGE_WARNING}`,
     stopDefault: 'This tab will open with the original TRIGGER workflow next time. Your saved workflow is kept.',
-    download: 'Recommended. Saves the workflow as a file on your computer — a permanent copy you can back up, email to colleagues, and open in any browser or device with “Load file”.',
+    download: 'Recommended. Saves the workflow as a file on your computer: a permanent copy you can back up, email to colleagues, and open in any browser or device with “Load file”.',
     load: 'Opens a workflow file downloaded earlier (yours or a colleague’s). It replaces the active workflow, so save or download the current one first if you want to keep it.',
     reset: 'Switches this tab back to the built-in TRIGGER flowchart. Saved workflows and downloaded files are not deleted.',
     open: 'Makes this saved workflow the active one.',
-    remove: 'Removes this workflow from this browser. This cannot be undone — a downloaded copy of the file is not affected.',
-    apply: 'Makes the run view follow your edited decision tree. This does not save it — save it on this computer or download the file afterwards.',
+    remove: 'Removes this workflow from this browser. This cannot be undone. A downloaded copy of the file is not affected.',
+    apply: 'Makes the run view follow your edited decision tree. This does not save it; save it on this computer or download the file afterwards.',
     edit: 'Add or remove genes, change a gene’s conditions, the age cutoff or Box A. Nothing changes until you click Apply changes.'
 };
 
@@ -244,7 +244,7 @@ function saveActiveWorkflow(k = 'solid') {
         return false;
     }
     st.savedId = id;
-    wfNotice('info', `Saved “${escHtml(wf.name)}” on this computer. It is kept in this browser only and will be lost if browser data is cleared — <strong>download the file as well</strong> to keep a permanent copy.`, k);
+    wfNotice('info', `Saved “${escHtml(wf.name)}” on this computer. It is kept in this browser only and will be lost if browser data is cleared, so <strong>download the file as well</strong> to keep a permanent copy.`, k);
     renderWorkflowBar(k);
     return true;
 }
@@ -261,7 +261,7 @@ function makeSavedDefault(id, k = 'solid') {
     if (!s) return;
     store.defaultId = id;
     if (!writeWorkflowStore(store, A.storeKey)) wfNotice('error', STORAGE_BLOCKED, k);
-    else wfNotice('info', `“${escHtml(s.workflow.name)}” will open automatically in this tab on this browser and computer. The original ${A.sectionName} is not affected. If browser data is cleared the default is lost — <strong>download the file as well</strong>.`, k);
+    else wfNotice('info', `“${escHtml(s.workflow.name)}” will open automatically in this tab on this browser and computer. The original ${A.sectionName} is not affected. If browser data is cleared the default is lost, so <strong>download the file as well</strong>.`, k);
     renderWorkflowBar(k);
 }
 
@@ -269,7 +269,7 @@ function clearDefaultWorkflow(k = 'solid') {
     const store = wfStore(k);
     store.defaultId = null;
     if (!writeWorkflowStore(store, WF[k].storeKey)) wfNotice('error', STORAGE_BLOCKED, k);
-    else wfNotice('info', 'No default is set — this tab will open with the original workflow next time.', k);
+    else wfNotice('info', 'No default is set, so this tab will open with the original workflow next time.', k);
     renderWorkflowBar(k);
 }
 
@@ -337,7 +337,7 @@ function resetToOriginal(k = 'solid') {
         && !confirm('The current workflow is not saved. Switch to the original anyway? (Download or save it first to keep it.)')) return;
     const store = wfStore(k);
     wfNotice('info', store.defaultId
-        ? `Switched to the ${A.originalName}. Your default workflow will still open next time — use “Stop using as default” on it to change that.`
+        ? `Switched to the ${A.originalName}. Your default workflow will still open next time. Use “Stop using as default” on it to change that.`
         : `Switched to the ${A.originalName}.`, k);
     setActiveWorkflow(A.original(), null, k);
 }
@@ -384,7 +384,7 @@ function applyWorkflowEdit(k = 'solid') {
         setActiveWorkflow(A.original(), null, k);
         return;
     }
-    wfNotice('info', `Changes applied — the ${A.runName} view now follows this workflow. It is not saved yet: <strong>download the file</strong> to keep a permanent copy, and/or save it on this computer.`, k);
+    wfNotice('info', `Changes applied. The ${A.runName} view now follows this workflow. It is not saved yet: <strong>download the file</strong> to keep a permanent copy, and/or save it on this computer.`, k);
     setActiveWorkflow(check.workflow, st.savedId, k);
 }
 
@@ -399,7 +399,7 @@ function removeWorkflowGene(kind, gene) {
 function restoreWorkflowGene(kind, gene) {
     const other = kind === 'main' ? 'age' : 'main';
     if (draftList(other).some(e => e.gene === gene)) {
-        wfState.addErrors[kind] = `<i>${gene}</i> is on the ${LIST_NAMES[other]} — remove it there first.`;
+        wfState.addErrors[kind] = `<i>${gene}</i> is on the ${LIST_NAMES[other]}; remove it there first.`;
     } else {
         draftList(kind).push(originalEntry(kind, gene));
         sortList(draftList(kind));
@@ -417,10 +417,10 @@ function addWorkflowGene(kind, force) {
     if (!gene) return fail('Type a gene name first.');
     if (!GENE_NAME_RE.test(gene)) return fail(`“${escHtml(gene)}” is not a valid gene name (letters, numbers and hyphens only).`);
     if (draftList(kind).some(e => e.gene === gene)) return fail(`<i>${gene}</i> is already on this list.`);
-    if (draftList(other).some(e => e.gene === gene)) return fail(`<i>${gene}</i> is on the ${LIST_NAMES[other]} — a gene can only be on one list, so remove it there first.`);
+    if (draftList(other).some(e => e.gene === gene)) return fail(`<i>${gene}</i> is on the ${LIST_NAMES[other]}; a gene can only be on one list, so remove it there first.`);
     if (!force && !allGenes.includes(gene)) {
         wfState.pendingAdd[kind] = gene;
-        wfState.addErrors[kind] = `<i>${gene}</i> is not in the tool’s gene list — please check the spelling.
+        wfState.addErrors[kind] = `<i>${gene}</i> is not in the tool’s gene list. Please check the spelling.
             <button class="o-wf-btn" onclick="addWorkflowGene('${kind}', true)">Add ${gene} anyway</button>`;
         return renderWorkflowTree(kind);
     }
@@ -494,12 +494,12 @@ function geneRulesHtml(wf, kind) {
             : 'If not met: continue down the flowchart (founder variant, then clinical suspicion).');
         if (mainRuleIsOriginal(e) && mainGenes[e.gene].note) parts.push(`<span class="o-wf-builtin">${italicizeGenes(mainGenes[e.gene].note)}</span>`);
         if (e.note) parts.push(`<em>Local note: ${escHtml(e.note)}</em>`);
-        if (parts.length) items.push(`<li><i>${e.gene}</i> — ${parts.join(' ')}</li>`);
+        if (parts.length) items.push(`<li><i>${e.gene}</i>: ${parts.join(' ')}</li>`);
     });
     else wf.ageList.forEach(e => {
         const parts = [];
         if (e.note) parts.push(`<em>Local note: ${escHtml(e.note)}</em>`);
-        if (parts.length) items.push(`<li><i>${e.gene}</i> — ${parts.join(' ')}</li>`);
+        if (parts.length) items.push(`<li><i>${e.gene}</i>: ${parts.join(' ')}</li>`);
     });
     return items.length ? `<ul class="o-wf-rules">${items.join('')}</ul>` : '';
 }
@@ -533,7 +533,7 @@ function renderWorkflowTree(focusKind) {
     const diffs = workflowDifferences(wf);
     const diffHtml = diffs.length
         ? `<ul>${diffs.map(d => `<li>${italicizeGenes(escHtml(d))}</li>`).join('')}</ul>`
-        : '<p class="o-wf-none">None — this matches the built-in TRIGGER flowchart.</p>';
+        : '<p class="o-wf-none">None. This matches the built-in TRIGGER flowchart.</p>';
 
     const editBar = editing ? `
         <div class="o-wf-editbar o-wf-noprint">
@@ -620,7 +620,7 @@ function conditionFields(c, i) {
             <input class="o-wf-input" value="${escHtml(value ?? '')}" placeholder="${placeholder}" oninput="geneEdField(${i}, '${prop}', this.value)" ${extra}></label>`;
     if (c.type === 'tumourOnly' || c.type === 'tumourExclude') {
         return field('tumour', 'Tumour type', 'e.g. breast cancer', c.tumour, 'maxlength="200"') +
-            `<p class="o-wf-foot">Asked as “Is this a/an [tumour type]?” — the gene qualifies on ${c.type === 'tumourOnly' ? 'Yes' : 'No'}.</p>`;
+            `<p class="o-wf-foot">Asked as “Is this a/an [tumour type]?” The gene qualifies on ${c.type === 'tumourOnly' ? 'Yes' : 'No'}.</p>`;
     }
     if (c.type === 'ageMax') {
         return field('age', 'Age at diagnosis at or below (years)', 'e.g. 50', c.age, 'type="number" min="1" max="120"');
@@ -671,7 +671,7 @@ function renderGeneEditor() {
     } else {
         body = `
             <div class="o-crit-label">Age-criterion exception (optional)</div>
-            <p class="o-hint">A tumour type in which the age criterion is not applied — the variant goes straight to the Box A / clinical-suspicion question. Built-in example: <i>TP53</i> in brain tumours.</p>
+            <p class="o-hint">A tumour type in which the age criterion is not applied. The variant goes straight to the Box A / clinical-suspicion question. Built-in example: <i>TP53</i> in brain tumours.</p>
             <input class="o-wf-input" maxlength="200" value="${escHtml(entry.excludeTumour)}" placeholder="e.g. brain tumour" oninput="geneEd.entry.excludeTumour = this.value">
             <div class="o-crit-label" style="margin-top:18px;">Box A criteria (optional, one per line)</div>
             <p class="o-hint">Additional contexts that support germline confirmation at any age. “Clinical suspicion of a germline origin” is always offered as well.</p>
@@ -681,7 +681,7 @@ function renderGeneEditor() {
     overlay.innerHTML = `
         <div class="o-modal" role="dialog" aria-modal="true" aria-labelledby="wfGeneModalTitle">
             <div class="o-modal-head">
-                <div class="o-modal-title" id="wfGeneModalTitle"><i>${gene}</i> — ${LIST_NAMES[kind]}</div>
+                <div class="o-modal-title" id="wfGeneModalTitle"><i>${gene}</i>: ${LIST_NAMES[kind]}</div>
                 <button class="o-modal-close" onclick="closeGeneEditor()" aria-label="Close">×</button>
             </div>
             <div class="o-modal-body">

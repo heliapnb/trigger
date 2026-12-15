@@ -11,9 +11,9 @@ const dxCategories = {
     "General": [
         "Empirical evidence or an established risk model estimates a ≥ 5% likelihood of a P/LP variant",
         "A blood relative has a known P/LP variant in a cancer susceptibility gene on the approved gene list",
-        "Testing would aid systemic therapy planning — the patient may benefit from a targeted therapy based on germline variant status and meets all other criteria for that therapy",
+        "Testing would aid systemic therapy planning: the patient may benefit from a targeted therapy based on germline variant status and meets all other criteria for that therapy",
         "Previously uninformative testing was done with older methods (e.g. single-gene, no del/dup analysis) and updated testing has a reasonable likelihood of clinical benefit",
-        "Carrier of reproductive age, or planning a pregnancy, for a gene linked to an autosomal recessive condition — consider actionability, consanguinity, founder variants, carrier frequency, and penetrance; full testing of the gene is offered to the other genetic contributor",
+        "Carrier of reproductive age, or planning a pregnancy, for a gene linked to an autosomal recessive condition: consider actionability, consanguinity, founder variants, carrier frequency, and penetrance; full testing of the gene is offered to the other genetic contributor",
         "Clinical judgement supports testing in a family suspicious for hereditary risk, even when established criteria are not met",
         "A clinically significant IHC deficiency (e.g. mismatch repair loss) suggests a hereditary cancer syndrome",
         "A clinically significant variant identified on a tumour/somatic molecular report warrants confirmatory germline testing"
@@ -38,7 +38,7 @@ const dxCategories = {
         "MMR IHC-deficient sebaceous neoplasm plus ≥ 1 of: diagnosis ≤ 60y; ≥ 2 primary sebaceous neoplasms; or personal and/or family history (FDR/SDR) of a Lynch-associated cancer",
         CRIT_AMSTERDAM,
         "Suspicious extracolonic tumour: cribriform-morular variant of papillary thyroid cancer; hepatoblastoma; desmoid ≤ 40y; or retinal pigment epithelium (RPE) hamartomas associated with FAP",
-        "Personal history of polyps with relevant additional risk factors — polyp histology must be confirmed by pathology. <a href='#' onclick='showPolyposisTable();return false;' style='text-decoration:underline;font-weight:600;'>View the full polyposis criteria table →</a>"
+        "Personal history of polyps with relevant additional risk factors. Polyp histology must be confirmed by pathology. <a href='#' onclick='showPolyposisTable();return false;' style='text-decoration:underline;font-weight:600;'>View the full polyposis criteria table →</a>"
     ],
     "Gastric": [
         "Diagnosis ≤ 50y of gastric adenocarcinoma, gastroesophageal junction adenocarcinoma, gastric in situ signet ring cells, or gastric pagetoid spread of signet ring cells",
@@ -90,7 +90,7 @@ const dxCategories = {
         "Group 3 or 4 medulloblastoma with a family history suspicious of hereditary breast and ovarian cancer"
     ],
     "Nephroblastoma": [
-        "Personal history of a Wilms tumour (nephroblastoma) — all patients should also have concurrent testing for Beckwith-Wiedemann syndrome"
+        "Personal history of a Wilms tumour (nephroblastoma). All patients should also have concurrent testing for Beckwith-Wiedemann syndrome"
     ],
     "Neuroblastoma": [
         "Neuroblastic tumour (neuroblastoma, ganglioneuroblastoma, or ganglioneuroma) with ≥ 1 of: bilateral or multifocal disease; or a FDR/SDR with a neuroblastic tumour",
@@ -115,16 +115,16 @@ const dxCategoryTitles = {
     "GIST": "Hereditary gastrointestinal stromal tumours",
     "Melanoma": "Hereditary melanoma",
     "Pheo_Para": "Hereditary pheochromocytoma and paraganglioma",
-    "MTC": "Medullary thyroid cancer (local addition — not in the CCO v4.0 document)",
+    "MTC": "Medullary thyroid cancer (local addition, not in the CCO v4.0 document)",
     "CNS": "Hereditary central nervous system tumour syndromes",
     "Lung": "Hereditary lung cancer",
     "SoftTissue": "Hereditary sarcomas",
     "Medulloblastoma": "Hereditary medulloblastoma",
     "Nephroblastoma": "Hereditary nephroblastoma (Wilms tumour)",
     "Neuroblastoma": "Hereditary neuroblastoma",
-    "LynchAssociated": "Lynch syndrome — criteria that also apply to this tumour type",
-    "GastricLobular": "Hereditary gastric cancer — criteria that also apply to lobular breast cancer",
-    "AshkenaziJewish": "Ashkenazi Jewish panel — for patients who do not meet any of the criteria above"
+    "LynchAssociated": "Lynch syndrome: criteria that also apply to this tumour type",
+    "GastricLobular": "Hereditary gastric cancer: criteria that also apply to lobular breast cancer",
+    "AshkenaziJewish": "Ashkenazi Jewish panel: for patients who do not meet any of the criteria above"
 };
 
 // CCO notes shown under a group's criteria (guidance, not criteria). notFor lists
@@ -146,7 +146,7 @@ const dxCategoryNotes = {
 // Each diagnosis's main section. Sections that also apply are in dxAlsoCheck.
 const dxMapping = {
     // General criteria that apply across all disease sites
-    "General Criteria — All Disease Sites": "General",
+    "General Criteria (All Disease Sites)": "General",
     // Hereditary Breast, Ovarian, Prostate, Biliary Tract, and Pancreatic Cancers
     // (all share the one merged v4.0 criteria list)
     "Breast Adenocarcinoma": "BreastOvarianProstateBiliaryPancreatic",
@@ -243,9 +243,9 @@ const dxAlsoCheck = {
 
 // Headings that need different wording for a particular diagnosis
 const dxAlsoCheckTitles = {
-    "Breast Adenocarcinoma": { "GastricLobular": "Hereditary gastric cancer — criteria that also apply if the breast cancer is lobular" },
-    "Glioma": { "LynchAssociated": "Lynch syndrome — criteria that also apply if this is a high-grade glioma" },
-    "Brain Tumour": { "LynchAssociated": "Lynch syndrome — criteria that also apply if this is a high-grade glioma" }
+    "Breast Adenocarcinoma": { "GastricLobular": "Hereditary gastric cancer: criteria that also apply if the breast cancer is lobular" },
+    "Glioma": { "LynchAssociated": "Lynch syndrome: criteria that also apply if this is a high-grade glioma" },
+    "Brain Tumour": { "LynchAssociated": "Lynch syndrome: criteria that also apply if this is a high-grade glioma" }
 };
 
 // --- SEARCH SYNONYMS ---
@@ -253,7 +253,7 @@ const dxAlsoCheckTitles = {
 // diagnosis even when they do not appear in its name. Reviewed clinically —
 // add freely as colleagues report search misses.
 const dxSynonyms = {
-    "General Criteria — All Disease Sites": ["general criteria", "all disease sites", "any cancer", "any tumour", "known familial variant", "relative with variant", "cascade testing", "risk model", "systemic therapy", "clinical judgement", "tumour detected variant"],
+    "General Criteria (All Disease Sites)": ["general criteria", "all disease sites", "any cancer", "any tumour", "known familial variant", "relative with variant", "cascade testing", "risk model", "systemic therapy", "clinical judgement", "tumour detected variant"],
 
     "Breast Adenocarcinoma": ["breast cancer", "idc", "invasive ductal carcinoma", "ductal carcinoma", "dcis", "ductal carcinoma in situ", "ilc", "invasive lobular carcinoma", "invasive carcinoma of no special type", "triple negative breast cancer", "triple negative", "tnbc", "male breast cancer", "breast", "ashkenazi jewish"],
     "Ovarian Serous Carcinoma": ["ovarian cancer", "epithelial ovarian cancer", "high grade serous carcinoma", "hgsoc", "ovary"],

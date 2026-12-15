@@ -44,7 +44,7 @@ function selectDx(dx) {
         const list = `<ul class="o-crit">${g.criteria.map(q => `<li>${q}</li>`).join('')}</ul>`;
         const notes = g.notes.map(n => `<p class="o-crit-note"><strong>${n.label}:</strong> ${n.text}</p>`).join('');
         return g.key === 'General' && dxMapping[dx] !== 'General'
-            ? `<details class="o-crit-group o-crit-general"><summary>General criteria — apply to any cancer (${g.criteria.length})</summary>${list}</details>`
+            ? `<details class="o-crit-group o-crit-general"><summary>General criteria for any cancer (${g.criteria.length})</summary>${list}</details>`
             : `<div class="o-crit-group"><h3 class="o-crit-title">${g.title}</h3>${list}${notes}</div>`;
     }).join('');
 
@@ -98,7 +98,7 @@ function calcElig(outcome) {
     if (!result) return;
     const verdicts = {
         yes: ['is-success', 'Confirmed', 'Patient meets Provincial HCT criteria.'],
-        aj:  ['is-success', 'Confirmed — 9-variant panel only', 'Patient meets the Provincial HCT criterion for the Ashkenazi Jewish panel only. This tests 9 specific variants; it is not a full gene panel.'],
+        aj:  ['is-success', 'Confirmed: 9-variant panel only', 'Patient meets the Provincial HCT criterion for the Ashkenazi Jewish panel only. This tests 9 specific variants; it is not a full gene panel.'],
         no:  ['is-danger', 'Not Met', 'Does not meet any of the criteria listed for this diagnosis.']
     };
     if (!verdicts[outcome]) { result.className = 'hidden'; result.innerHTML = ''; return; }
@@ -134,7 +134,7 @@ function hhmNotesHtml() {
     const list = items => `<ul class="o-hhm-list">${items.map(t => `<li>${t}</li>`).join('')}</ul>`;
     return '<div class="o-crit-label">Definitions</div>' +
         ['a', '2', '3', '*'].map(n => `<p class="o-hhm-note"><sup>${n}</sup>${hhmFootnotes[n]}</p>`).join('') +
-        `<div class="o-hhm-box"><div class="o-hhm-box-title">Box 2 — Somatic (bone marrow / blood NGS) findings: consider germline testing at any age</div>${list(hhmBox2)}</div>` +
+        `<div class="o-hhm-box"><div class="o-hhm-box-title">Box 2: Somatic (bone marrow / blood NGS) findings. Consider germline testing at any age</div>${list(hhmBox2)}</div>` +
         `<div class="o-hhm-box"><div class="o-hhm-box-title">Items to confirm locally</div>${list(hhmConfirmLocally)}</div>` +
         '<div class="o-crit-label" style="margin-top:18px;">References</div>' +
         list(hhmReferences.map(r => `${r.text} <a href="${r.url}" target="_blank" rel="noopener">${r.url.replace('https://doi.org/', 'doi:')}</a>`));
@@ -178,7 +178,7 @@ function hhmQuestion(q, answer, v) {
 function hhmFeatureBlock(v) {
     const st = hhmViews[v].state;
     return '<div class="o-hhm-qblock"><div class="o-crit-label">Targeted personal and family history</div>'
-        + '<p class="o-hint" style="margin-bottom:8px;">Check any finding in the patient or a blood relative — the associated genes or syndromes are listed with the recommendation.</p>'
+        + '<p class="o-hint" style="margin-bottom:8px;">Check any finding in the patient or a blood relative. The associated genes or syndromes are listed with the recommendation.</p>'
         + hhmViews[v].features().map(f =>
             `<label class="o-hhm-check"><input type="checkbox" ${st.features[f.key] ? 'checked' : ''} onchange="toggleHHMFeature('${f.key}', this.checked, '${v}')"><span>${f.label}</span></label>`
           ).join('')
@@ -259,7 +259,7 @@ function renderHHMResult(v = 'std') {
             notOffered = true;
             baseHtml = `<div class="o-verdict is-danger fade-in">
                 <span class="o-verdict-badge">Not required</span>
-                <span class="o-verdict-text">Testing is not required — low likelihood of HHM.</span></div>`;
+                <span class="o-verdict-text">Testing is not required: low likelihood of HHM.</span></div>`;
         } else if (outcome?.judgement) {
             baseHtml = `<div class="o-verdict is-warn fade-in">
                 <span class="o-verdict-badge">Clinical judgement</span>
@@ -350,7 +350,7 @@ const POLYPOSIS_TABLE = [
     {
         histology: "Other hamartomas",
         rows: [
-            { count: "—", factors: ["Hamartoma and ganglioneuroma are minor criteria in PTEN hamartoma tumour syndrome (see Appendix D)"] }
+            { count: "Not specified", factors: ["Hamartoma and ganglioneuroma are minor criteria in PTEN hamartoma tumour syndrome (see Appendix D)"] }
         ]
     },
     {
@@ -400,7 +400,7 @@ function showPolyposisTable() {
     overlay.innerHTML = `
       <div style="background:var(--bg-card);max-width:880px;width:100%;border:1px solid var(--border);border-radius:4px;box-shadow:0 20px 60px rgba(0,0,0,0.25);overflow:hidden;">
         <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 22px;border-bottom:1px solid var(--border-soft);background:var(--bg-soft);">
-          <div style="font-family:var(--font-display);font-size:16px;font-weight:700;color:var(--ink);">Table 1 — Polyposis Criteria</div>
+          <div style="font-family:var(--font-display);font-size:16px;font-weight:700;color:var(--ink);">Table 1: Polyposis Criteria</div>
           <button onclick="closePolyposisTable()" aria-label="Close" style="background:none;border:none;font-size:26px;line-height:1;color:var(--mute);cursor:pointer;padding:0 4px;">×</button>
         </div>
         <div style="overflow-x:auto;">
@@ -802,7 +802,7 @@ function updateResultsPanel(v = 'std') {
             ? `<span class="o-cv-pill ${getClassColor(clinvarClass)}" title="${clinvarClass}">${abbreviateClinvar(clinvarClass)}</span>`
             : '';
         const cvCell = !clinvarClass
-            ? `<span style="color:var(--mute-light); font-style:italic;">—</span>`
+            ? `<span style="color:var(--mute-light); font-style:italic;">N/A</span>`
             : clinvarId
                 ? `<a href="https://www.ncbi.nlm.nih.gov/clinvar/variation/${clinvarId}/" target="_blank" rel="noopener" title="Open ClinVar record">${pill}</a>`
                 : pill;
