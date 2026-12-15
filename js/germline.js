@@ -31,20 +31,20 @@ const mainGenes = {
     BAP1: { refs: [REFS.esmo, REFS.asco, REFS.ukcgg] },  // not in CCO Table 3
     CDH1: {
         refs: [REFS.esmo],
-        question: { key: 'egCrc', title: 'Tumour type — CDH1', prompt: 'Is this an esophagogastric or colorectal cancer?' },
+        question: { key: 'egCrc', title: 'Tumour type: CDH1', prompt: 'Is this an esophagogastric or colorectal cancer?' },
         passWhen: 'yes',
         passText: 'ESMO’s data supports germline confirmation of CDH1 tumour variants in esophagogastric and colorectal cancers only, at any age.',
         failText: 'CDH1 germline confirmation is supported in esophagogastric and colorectal cancers only.'
     },
     MEN1: {
         refs: [REFS.esmo],
-        question: { key: 'nsclc', title: 'Tumour type — MEN1', prompt: 'Is this a non-small cell lung carcinoma?' },
+        question: { key: 'nsclc', title: 'Tumour type: MEN1', prompt: 'Is this a non-small cell lung carcinoma?' },
         passWhen: 'yes',
         passText: 'ESMO’s data supports germline confirmation of MEN1 tumour variants in non-small cell lung carcinoma only, at any age.',
         failText: 'MEN1 germline confirmation is supported in non-small cell lung carcinoma only.'
     },
     MUTYH: {
-        question: { key: 'biallelic', title: 'Zygosity — MUTYH', prompt: 'Is the MUTYH variant biallelic (homozygous, or with a second MUTYH variant)?' },
+        question: { key: 'biallelic', title: 'Zygosity: MUTYH', prompt: 'Is the MUTYH variant biallelic (homozygous, or with a second MUTYH variant)?' },
         passWhen: 'yes',
         subject: 'biallelic MUTYH', context: '',
         failText: 'MUTYH germline confirmation is recommended for biallelic variants only.'
@@ -71,7 +71,7 @@ const mainGenes = {
         note: 'CCO does not include SMAD3 variants in their recommendations. Although not cancer-related, SMAD3 has a pan-tumour GCR of 13% and is highly actionable for Loeys-Dietz syndrome 3 and non-syndromic thoracic aortic aneurysms.'
     },
     VHL: {
-        question: { key: 'renal', title: 'Tumour type — VHL', prompt: 'Is this a renal (kidney) cancer?' },
+        question: { key: 'renal', title: 'Tumour type: VHL', prompt: 'Is this a renal (kidney) cancer?' },
         passWhen: 'no',
         context: ' in all tumour contexts excluding renal cancers',
         failText: 'VHL germline confirmation is not recommended for renal cancers.'
@@ -151,14 +151,14 @@ const allGenes = [...new Set([...Object.keys(mainGenes), ...ageGenes, ...otherGe
 // Flowchart questions shared across genes
 const Q_FOUNDER   = { key: 'founder', title: 'Founder variant', prompt: 'Is this a known founder variant?' };
 const Q_AGE       = { key: 'age30', title: 'Age at diagnosis', prompt: 'Was the patient 30 years old or younger at the time of this diagnosis?' };
-const Q_BRAIN     = { key: 'brain', title: 'Tumour type — TP53', prompt: 'Is this a brain tumour?', note: 'ESMO: brain tumours may be excluded from germline confirmation of TP53 tumour variants (also ASCO 2024; UKCGG 2026 notes a low germline conversion rate for TP53 in brain tumours).' };
+const Q_BRAIN     = { key: 'brain', title: 'Tumour type: TP53', prompt: 'Is this a brain tumour?', note: 'ESMO: brain tumours may be excluded from germline confirmation of TP53 tumour variants (also ASCO 2024; UKCGG 2026 notes a low germline conversion rate for TP53 in brain tumours).' };
 const Q_SUSPICION = { key: 'suspicion', title: 'Clinical suspicion', prompt: 'Are there any other clinical suspicions for a germline origin for the variant?' };
 
 function boxAQuestion(gene) {
     const criteria = boxA[gene]?.criteria;
-    if (!criteria) return { key: 'boxA', title: `Additional criteria — ${gene}`, prompt: 'Are there any clinical suspicions for a germline origin for the variant?' };
+    if (!criteria) return { key: 'boxA', title: `Additional criteria: ${gene}`, prompt: 'Are there any clinical suspicions for a germline origin for the variant?' };
     return {
-        key: 'boxA', title: `Additional criteria — ${gene}`,
+        key: 'boxA', title: `Additional criteria: ${gene}`,
         criteria: [...criteria, 'Clinical suspicion of a germline origin for the variant'],
         prompt: 'Does this case meet one or more of the above?'
     };

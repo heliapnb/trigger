@@ -193,7 +193,7 @@ function validateWorkflow(obj) {
     const gene = (v, label) => {
         const g = typeof v === 'string' ? v.trim().toUpperCase() : '';
         if (!GENE_NAME_RE.test(g)) { err(`${label}: "${String(v).slice(0, 30)}" is not a valid gene name.`); return null; }
-        if (seen.has(g)) { err(`${g} appears more than once — a gene can only be in one list.`); return null; }
+        if (seen.has(g)) { err(`${g} appears more than once; a gene can only be in one list.`); return null; }
         seen.add(g);
         return g;
     };
@@ -223,7 +223,8 @@ function validateWorkflow(obj) {
             else if (c.type === 'ageMax') conditions.push({ type: c.type, age: age(c.age, `${label} age`) });
             else conditions.push({
                 type: 'custom',
-                title: str(c.title, 120, `${label} title`, false),
+                // Workflows saved before long dashes were removed have "Zygosity \u2014 MUTYH"
+                title: str(c.title, 120, `${label} title`, false).replace(` \u2014 ${g}`, `: ${g}`),
                 prompt: str(c.prompt, 500, `${label} question`, true),
                 criteria: strList(c.criteria, 20, `${label} criterion`)
             });
@@ -259,12 +260,12 @@ const localWorkflowRef = wf => ({ org: 'Local workflow', text: `Local workflow: 
 function conditionQuestion(gene, c) {
     const key = 'c' + shortHash(gene + conditionKey(c));
     if (c.type === 'tumourOnly' || c.type === 'tumourExclude') {
-        return { key, title: `Tumour type — ${gene}`, prompt: isThisA(c.tumour), passWhen: c.type === 'tumourOnly' ? 'yes' : 'no' };
+        return { key, title: `Tumour type: ${gene}`, prompt: isThisA(c.tumour), passWhen: c.type === 'tumourOnly' ? 'yes' : 'no' };
     }
     if (c.type === 'ageMax') {
-        return { key, title: `Age at diagnosis — ${gene}`, prompt: `Was the patient ${c.age} years old or younger at the time of this diagnosis?`, passWhen: 'yes' };
+        return { key, title: `Age at diagnosis: ${gene}`, prompt: `Was the patient ${c.age} years old or younger at the time of this diagnosis?`, passWhen: 'yes' };
     }
-    const q = { key, title: escHtml(c.title || `Additional question — ${gene}`), prompt: escHtml(c.prompt), passWhen: 'yes' };
+    const q = { key, title: escHtml(c.title || `Additional question: ${gene}`), prompt: escHtml(c.prompt), passWhen: 'yes' };
     if (c.criteria?.length) q.criteria = c.criteria.map(escHtml);
     return q;
 }
@@ -354,7 +355,7 @@ function evaluateWorkflowVariant(wf, state) {
         if (ageEntry.excludeTumour) {
             const q = exclOriginal && gene === 'TP53' ? Q_BRAIN : {
                 key: 'x' + shortHash(gene + ageEntry.excludeTumour),
-                title: `Tumour type — ${gene}`,
+                title: `Tumour type: ${gene}`,
                 prompt: isThisA(ageEntry.excludeTumour)
             };
             const ans = ask(q);
@@ -376,10 +377,10 @@ function evaluateWorkflowVariant(wf, state) {
         }
 
         const extra = ask(boxOriginal ? boxAQuestion(gene) : (ageEntry.boxA.length
-            ? { key: 'boxA' + shortHash(gene + ageEntry.boxA.join('\n')), title: `Additional criteria — ${gene}`,
+            ? { key: 'boxA' + shortHash(gene + ageEntry.boxA.join('\n')), title: `Additional criteria: ${gene}`,
                 criteria: [...ageEntry.boxA.map(escHtml), 'Clinical suspicion of a germline origin for the variant'],
                 prompt: 'Does this case meet one or more of the above?' }
-            : { key: 'boxA0', title: `Additional criteria — ${gene}`, prompt: 'Are there any clinical suspicions for a germline origin for the variant?' }));
+            : { key: 'boxA0', title: `Additional criteria: ${gene}`, prompt: 'Are there any clinical suspicions for a germline origin for the variant?' }));
         if (!extra) return pending();
         if (extra === 'yes') {
             if (boxOriginal) {

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TRIGGER — Clinical Decision Support</title>
+  <title>TRIGGER: Clinical Decision Support</title>
 
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 
@@ -1804,8 +1804,8 @@
 <header class="o-header">
   <div class="o-header-left">
     <button class="o-menu-btn" id="menuBtn" onclick="toggleNav(true)" aria-label="Open menu" aria-controls="sideNav" aria-expanded="false"><i class="fas fa-bars" aria-hidden="true"></i></button>
-    <a href="" class="o-brand" aria-label="TRIGGER — Triage Resource Integrating Guidelines for Germline Evaluation and Referral">
-      <img src="assets/trigger-logo.png" alt="TRIGGER — Triage Resource Integrating Guidelines for Germline Evaluation and Referral" class="o-logo">
+    <a href="" class="o-brand" aria-label="TRIGGER: Triage Resource Integrating Guidelines for Germline Evaluation and Referral">
+      <img src="assets/trigger-logo.png" alt="TRIGGER: Triage Resource Integrating Guidelines for Germline Evaluation and Referral" class="o-logo">
     </a>
   </div>
   <div class="o-header-right">
@@ -1823,13 +1823,13 @@
   <div class="o-nav-group">Tools</div>
   <button onclick="switchTab('eligibility')" id="tab-eligibility" class="o-nav-item on" title="CCO Eligibility Criteria for Germline Testing">
     <i class="fas fa-list-check" aria-hidden="true"></i><span class="o-nav-label">CCO Eligibility Criteria</span></button>
-  <button onclick="switchTab('germline')" id="tab-germline" class="o-nav-item" title="Solid Tumour Variants — Germline Confirmation">
+  <button onclick="switchTab('germline')" id="tab-germline" class="o-nav-item" title="Solid Tumour Variants: Germline Confirmation">
     <i class="fas fa-microscope" aria-hidden="true"></i><span class="o-nav-label">Solid Tumour Variants</span></button>
-  <button onclick="switchTab('local')" id="tab-local" class="o-nav-item is-sub" title="Solid Tumour Variants — Local Workflow">
+  <button onclick="switchTab('local')" id="tab-local" class="o-nav-item is-sub" title="Solid Tumour Variants: Local Workflow">
     <i class="fas fa-code-branch" aria-hidden="true"></i><span class="o-nav-label">Local Workflow</span></button>
   <button onclick="switchTab('hhm')" id="tab-hhm" class="o-nav-item" title="Hematologic Malignancies">
     <i class="fas fa-droplet" aria-hidden="true"></i><span class="o-nav-label">Hematologic Malignancies</span></button>
-  <button onclick="switchTab('hlocal')" id="tab-hlocal" class="o-nav-item is-sub" title="Hematologic Malignancies — Local Workflow">
+  <button onclick="switchTab('hlocal')" id="tab-hlocal" class="o-nav-item is-sub" title="Hematologic Malignancies: Local Workflow">
     <i class="fas fa-code-branch" aria-hidden="true"></i><span class="o-nav-label">Local Workflow</span></button>
   <div class="o-nav-sep"></div>
   <div class="o-nav-group">Help</div>
@@ -1871,12 +1871,12 @@
       <div>
         <div class="o-lbl">Tumour Variant(s)</div>
         <p class="o-hint">Enter the gene name and the cDNA change for each variant to see the recommendations for germline confirmation. Example: <span class="gene">BRCA1</span> <span class="mono">c.5266dupC</span></p>
-        <p class="o-hint o-hint-strong">Enter only the cDNA change, starting with <span class="mono">c.</span> — do not include the protein change (<span class="mono">p.</span>), or the variant may not be found in ClinVar.</p>
+        <p class="o-hint o-hint-strong">Enter only the cDNA change, starting with <span class="mono">c.</span> Do not include the protein change (<span class="mono">p.</span>), or the variant may not be found in ClinVar.</p>
         <div id="gVariantRows" data-view="std"></div>
         <button onclick="addVariantRow()" class="o-add-btn">+ Add another variant</button>
         <div class="o-btn-row">
           <button onclick="lookupAllVariants()" class="o-btn">Look Up in ClinVar</button>
-          <button onclick="bypassAllVariants()" class="o-btn o-btn-secondary">Skip — Genes Only</button>
+          <button onclick="bypassAllVariants()" class="o-btn o-btn-secondary">Skip (Genes Only)</button>
         </div>
         <div id="gVariantCards" class="hidden"></div>
       </div>
@@ -1918,12 +1918,12 @@
         <div>
           <div class="o-lbl">Tumour Variant(s)</div>
           <p class="o-hint">Recommendations here follow the active local workflow shown above. Example: <span class="gene">BRCA1</span> <span class="mono">c.5266dupC</span></p>
-          <p class="o-hint o-hint-strong">Enter only the cDNA change, starting with <span class="mono">c.</span> — do not include the protein change (<span class="mono">p.</span>), or the variant may not be found in ClinVar.</p>
+          <p class="o-hint o-hint-strong">Enter only the cDNA change, starting with <span class="mono">c.</span> Do not include the protein change (<span class="mono">p.</span>), or the variant may not be found in ClinVar.</p>
           <div id="lVariantRows" data-view="local"></div>
           <button onclick="addVariantRow('local')" class="o-add-btn">+ Add another variant</button>
           <div class="o-btn-row">
             <button onclick="lookupAllVariants('local')" class="o-btn">Look Up in ClinVar</button>
-            <button onclick="bypassAllVariants('local')" class="o-btn o-btn-secondary">Skip — Genes Only</button>
+            <button onclick="bypassAllVariants('local')" class="o-btn o-btn-secondary">Skip (Genes Only)</button>
           </div>
           <div id="lVariantCards" class="hidden"></div>
         </div>
@@ -1942,7 +1942,7 @@
     <input type="file" id="wfFileInput" accept=".json,application/json" class="hidden" onchange="loadWorkflowFile(this)">
 
     <footer style="margin: 24px auto 0; padding-top: 16px; text-align: center; font-size: 11px; color: #94a3b8; line-height: 1.5; border-top: 1px solid #e2e8f0;">
-      A local workflow is an editable copy of the TRIGGER solid-tumour flowchart. Workflows saved on this computer stay in this browser, and downloaded files stay wherever you keep them — nothing is sent anywhere.
+      A local workflow is an editable copy of the TRIGGER solid-tumour flowchart. Workflows saved on this computer stay in this browser, and downloaded files stay wherever you keep them. Nothing is sent anywhere.
       Variant classifications retrieved from
       <a href="https://www.ncbi.nlm.nih.gov/clinvar/" target="_blank" rel="noopener noreferrer" style="color: #2563eb; text-decoration: none;">NCBI ClinVar</a>.
     </footer>
@@ -1951,7 +1951,7 @@
   <!-- ─── HEMATOLOGIC MALIGNANCIES ─────────────────────────── -->
   <section id="sec-hhm" class="o-section is-hidden">
     <div class="o-sh-row">
-      <h2 class="o-sh">Hereditary Hematologic Malignancy — Panel Selection</h2>
+      <h2 class="o-sh">Hereditary Hematologic Malignancy: Panel Selection</h2>
       <button onclick="resetHHM()" class="o-reset">Reset</button>
     </div>
     <p class="o-hint">Select the patient's hematologic diagnosis and family history to see the recommended germline testing panel.</p>
@@ -1989,7 +1989,7 @@
 
     <div id="hwfRunView" class="hidden">
       <div class="o-sh-row">
-        <h2 class="o-sh">Hereditary Hematologic Malignancy — Local Workflow</h2>
+        <h2 class="o-sh">Hereditary Hematologic Malignancy: Local Workflow</h2>
         <button onclick="resetHHM('local')" class="o-reset">Reset</button>
       </div>
       <p class="o-hint">Recommendations here follow the active local workflow shown above.</p>
@@ -2008,7 +2008,7 @@
     <input type="file" id="hwfFileInput" accept=".json,application/json" class="hidden" onchange="loadWorkflowFile(this, 'heme')">
 
     <footer style="margin: 24px auto 0; padding-top: 16px; text-align: center; font-size: 11px; color: #94a3b8; line-height: 1.5; border-top: 1px solid #e2e8f0;">
-      A local workflow is an editable copy of the hematologic flowcharts. Workflows saved on this computer stay in this browser, and downloaded files stay wherever you keep them — nothing is sent anywhere.
+      A local workflow is an editable copy of the hematologic flowcharts. Workflows saved on this computer stay in this browser, and downloaded files stay wherever you keep them. Nothing is sent anywhere.
     </footer>
   </section>
 
@@ -2030,7 +2030,7 @@
       </details>
       <details class="o-faq">
         <summary>How do I save or print my results?</summary>
-        <p>Click <strong>Save as PDF</strong> at the top right. It prints the tab you are on — choose “Save as PDF” in your browser’s print window. Buttons and input boxes are left out; the results, rationale and references are kept.</p>
+        <p>Click <strong>Save as PDF</strong> at the top right. It prints the tab you are on; choose “Save as PDF” in your browser’s print window. Buttons and input boxes are left out; the results, rationale and references are kept.</p>
       </details>
       <details class="o-faq">
         <summary>Which guidelines does the tool follow?</summary>
@@ -2040,7 +2040,7 @@
       <h3 class="o-page-h">Eligibility criteria</h3>
       <details class="o-faq">
         <summary>My patient’s diagnosis isn’t in the list. What should I do?</summary>
-        <p>Try a different name or abbreviation — the search understands many everyday terms (for example “bowel cancer”, “TNBC” or “GIST”). If the diagnosis still isn’t listed, select <strong>General Criteria — All Disease Sites</strong>, which apply to any cancer.</p>
+        <p>Try a different name or abbreviation; the search understands many everyday terms (for example “bowel cancer”, “TNBC” or “GIST”). If the diagnosis still isn’t listed, select <strong>General Criteria (All Disease Sites)</strong>, which apply to any cancer.</p>
       </details>
       <details class="o-faq">
         <summary>Does the patient need to meet every criterion listed?</summary>
@@ -2068,7 +2068,7 @@
         <p>No. Enter only the cDNA change, starting with <span class="mono">c.</span>. If a protein change is typed after it, the tool removes it before searching. If only a protein change is entered, the tool asks for the c. change instead.</p>
       </details>
       <details class="o-faq">
-        <summary>What does “Skip — Genes Only” do?</summary>
+        <summary>What does “Skip (Genes Only)” do?</summary>
         <p>It skips the ClinVar lookup and treats every variant you entered as pathogenic or likely pathogenic, so you go straight to the questions and recommendation. Use it only when the variant classification has already been confirmed.</p>
       </details>
       <details class="o-faq">
@@ -2091,11 +2091,11 @@
       <h3 class="o-page-h">Local workflow</h3>
       <details class="o-faq">
         <summary>What is the difference between the Solid Tumour tab and the Local Workflow tab?</summary>
-        <p>The Solid Tumour tab always follows the TRIGGER flowchart and cannot be changed. The Local Workflow tab starts as a copy of the same flowchart that you can edit to match your centre’s criteria — adding or removing genes, changing a gene’s conditions, the age cutoff or Box A — and then run variants against your version. The Hematologic Malignancies section has its own Local Workflow, which works the same way for the hematologic flowcharts; the two are saved and shared separately.</p>
+        <p>The Solid Tumour tab always follows the TRIGGER flowchart and cannot be changed. The Local Workflow tab starts as a copy of the same flowchart that you can edit to match your centre’s criteria (adding or removing genes, changing a gene’s conditions, the age cutoff or Box A) and then run variants against your version. The Hematologic Malignancies section has its own Local Workflow, which works the same way for the hematologic flowcharts; the two are saved and shared separately.</p>
       </details>
       <details class="o-faq">
         <summary>Where are my saved workflows kept? Can I lose them?</summary>
-        <p>“Save on this computer” and “Set as default” keep the workflow in your web browser only. It will be lost if you clear your browser data (cache, cookies or site data), and it is not available in a private/incognito window, in another browser or on another device. <strong>Always use “Download file” to keep a permanent copy</strong> — you can open it again at any time with “Load file”.</p>
+        <p>“Save on this computer” and “Set as default” keep the workflow in your web browser only. It will be lost if you clear your browser data (cache, cookies or site data), and it is not available in a private/incognito window, in another browser or on another device. <strong>Always use “Download file” to keep a permanent copy</strong>. You can open it again at any time with “Load file”.</p>
       </details>
       <details class="o-faq">
         <summary>How do I share a workflow with colleagues?</summary>
@@ -2113,12 +2113,12 @@
       <h3 class="o-page-h">Help and feedback</h3>
       <details class="o-faq">
         <summary>I found an error, or have a suggestion. How do I contact the team?</summary>
-        <p>Please email us at <span class="o-placeholder">[email address]</span>. Include the tab you were using and, if possible, the gene, variant or diagnosis involved — but no patient-identifying information.</p>
+        <p>Please email us at <span class="o-placeholder">[email address]</span>. Include the tab you were using and, if possible, the gene, variant or diagnosis involved, but no patient-identifying information.</p>
       </details>
     </div>
 
     <footer style="margin: 24px auto 0; padding-top: 16px; text-align: center; font-size: 11px; color: #94a3b8; line-height: 1.5; border-top: 1px solid #e2e8f0;">
-      TRIGGER is an unvalidated prototype — not for clinical use.
+      TRIGGER is an unvalidated prototype and is not for clinical use.
     </footer>
   </section>
 
@@ -2131,7 +2131,7 @@
     <div class="o-page">
       <p class="o-page-lead">TRIGGER (Triage Resource Integrating Guidelines for Germline Evaluation and Referral) is a clinical decision support prototype for hereditary cancer genetic testing. It brings together, in one place, the Ontario eligibility criteria for germline testing, recommendations on when a variant found in a tumour should be confirmed with germline testing, and panel selection for hereditary hematologic malignancies.</p>
       <p>It is designed for clinicians, genetic counsellors and laboratory staff. Each recommendation shows its reasoning and the guidelines it is based on.</p>
-      <p class="o-page-warn"><strong>Prototype — not for clinical use.</strong> This tool has not been validated or approved, and must not be used to guide patient care. Always refer to the current published criteria and consult your clinical genetics service.</p>
+      <p class="o-page-warn"><strong>Prototype: not for clinical use.</strong> This tool has not been validated or approved, and must not be used to guide patient care. Always refer to the current published criteria and consult your clinical genetics service.</p>
 
       <h3 class="o-page-h">What the tool does</h3>
       <div class="o-about-grid">
@@ -2160,13 +2160,13 @@
         <li>Type the patient’s primary diagnosis. Everyday terms and abbreviations work (for example “bowel cancer” or “TNBC”).</li>
         <li>Choose the diagnosis from the list to see its criteria. If the cancer appears in more than one section of the CCO document, every section that applies is shown, each under its own heading. The general criteria, which apply to any cancer, can be opened at the bottom of the list.</li>
         <li>Answer <strong>Yes</strong> if the patient meets <em>any one</em> of the criteria, or <strong>No</strong> if they meet none. For breast, prostate and colorectal cancers, answering No brings up a second question about the Ashkenazi Jewish panel.</li>
-        <li>If the diagnosis isn’t listed, use <strong>General Criteria — All Disease Sites</strong>.</li>
+        <li>If the diagnosis isn’t listed, use <strong>General Criteria (All Disease Sites)</strong>.</li>
       </ol>
 
       <h4 class="o-page-h4">Solid Tumour Variants</h4>
       <ol class="o-steps">
-        <li>Enter the gene and the cDNA change for each variant found in the tumour — for example <span class="gene">BRCA1</span> <span class="mono">c.5266dupC</span>. <strong>Enter only the c. change; do not include the protein change (p.).</strong> Use “+ Add another variant” for more.</li>
-        <li>Click <strong>Look Up in ClinVar</strong>. If the classification has already been confirmed, you can click <strong>Skip — Genes Only</strong> instead.</li>
+        <li>Enter the gene and the cDNA change for each variant found in the tumour, for example <span class="gene">BRCA1</span> <span class="mono">c.5266dupC</span>. <strong>Enter only the c. change; do not include the protein change (p.).</strong> Use “+ Add another variant” for more.</li>
+        <li>Click <strong>Look Up in ClinVar</strong>. If the classification has already been confirmed, you can click <strong>Skip (Genes Only)</strong> instead.</li>
         <li>If ClinVar can’t classify a variant automatically (not found or conflicting), check it yourself using the links provided and mark it as P/LP or not.</li>
         <li>Answer any questions that appear for each variant (for example the tumour type or age at diagnosis).</li>
         <li>Read the recommendation for each variant in the summary table, with its rationale and references, and the overall recommendation below it.</li>
@@ -2178,20 +2178,20 @@
         <li>Add or remove genes in each box. Click a gene to change its conditions (tumour type, age, or your own yes/no question), what happens if they aren’t met, its Box A criteria, or to add a note. You can also change the age cutoff.</li>
         <li>Give your workflow a name and click <strong>Apply changes</strong>.</li>
         <li>Open <strong>Run variants</strong> and enter variants as in the Solid Tumour tab. Results follow your workflow and list how it differs from the original.</li>
-        <li><strong>Click “Download file” to keep a permanent copy</strong>, and to share it with colleagues, who open it with “Load file”. “Save on this computer” and “Set as default” keep it in your browser only — it is lost if browser data is cleared or you switch browser or device.</li>
+        <li><strong>Click “Download file” to keep a permanent copy</strong>, and to share it with colleagues, who open it with “Load file”. “Save on this computer” and “Set as default” keep it in your browser only; it is lost if browser data is cleared or you switch browser or device.</li>
         <li><strong>Reset to original</strong> switches back to the built-in flowchart at any time.</li>
-        <li>The Hematologic Malignancies section has its own <strong>Local Workflow</strong> that works the same way. Click <strong>Edit</strong> on any question or result to change it — a result can become a new question and a question can be replaced by a result — and add or remove diagnoses, targeted history findings and the guidance for unaffected individuals. Use <strong>Run a case</strong> to try it.</li>
+        <li>The Hematologic Malignancies section has its own <strong>Local Workflow</strong> that works the same way. Click <strong>Edit</strong> on any question or result to change it (a result can become a new question and a question can be replaced by a result), and add or remove diagnoses, targeted history findings and the guidance for unaffected individuals. Use <strong>Run a case</strong> to try it.</li>
       </ol>
 
       <h4 class="o-page-h4">Hematologic Malignancies</h4>
       <ol class="o-steps">
-        <li>Select the patient’s hematologic diagnosis — or “Unaffected individual or donor” for guidance on testing relatives and donors.</li>
+        <li>Select the patient’s hematologic diagnosis, or “Unaffected individual or donor” for guidance on testing relatives and donors.</li>
         <li>Answer the Yes/No questions, which follow the flowchart for that diagnosis (family history, then personal history or somatic findings).</li>
         <li>Tick any targeted personal or family history findings, and the specimen situation that applies.</li>
         <li>Read the recommendation (panel, or testing not required), any genes or syndromes to make sure are covered, and the recommended specimen. Box 2 (somatic findings), definitions and references are listed below the result.</li>
       </ol>
 
-      <p>To keep a record, click <strong>Save as PDF</strong> at the top right — it saves the tab you are on.</p>
+      <p>To keep a record, click <strong>Save as PDF</strong> at the top right. It saves the tab you are on.</p>
 
       <h3 class="o-page-h">Sources</h3>
       <ul class="o-page-list">
@@ -2233,7 +2233,7 @@
     </div>
 
     <footer style="margin: 24px auto 0; padding-top: 16px; text-align: center; font-size: 11px; color: #94a3b8; line-height: 1.5; border-top: 1px solid #e2e8f0;">
-      TRIGGER is an unvalidated prototype — not for clinical use.
+      TRIGGER is an unvalidated prototype and is not for clinical use.
     </footer>
   </section>
 
@@ -2245,7 +2245,7 @@
 <div class="o-disclaimer-overlay" id="disclaimerOverlay" role="dialog" aria-modal="true" aria-labelledby="disclaimerTitle">
   <div class="o-disclaimer">
     <div class="o-disclaimer-head">
-      <div class="o-disclaimer-title" id="disclaimerTitle">Prototype — Not for Clinical Use</div>
+      <div class="o-disclaimer-title" id="disclaimerTitle">Prototype: Not for Clinical Use</div>
     </div>
     <div class="o-disclaimer-body">
       <p>This tool is an <strong>unvalidated prototype</strong> made available for evaluation and feedback only. It has not been approved or endorsed by Ontario Health – Cancer Care Ontario.</p>

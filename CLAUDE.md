@@ -219,6 +219,8 @@ All fonts and styling are local CSS in `index.html`; there is no Tailwind.
 
 ## Important Constraints
 
+- **No long dashes (em dashes) in text users see.** Use a colon, comma, semicolon,
+  brackets or a new sentence instead.
 - **No patient data persistence:** No backend, no cookies, and nothing about patients
   is ever stored. The one exception to "no localStorage" is the two Local Workflow
   tabs, which store workflows (rules only, never patient data) — keep it that way.

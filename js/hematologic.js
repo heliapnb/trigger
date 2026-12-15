@@ -142,11 +142,11 @@ const hhmFeatures = [
 // Specimen-type recommendation scenarios (shown for all cases).
 const hhmSpecimenScenarios = [
     { key: "skin_allo",      label: "Patient had an allogeneic (donor) stem cell transplant", specimen: "skin" },
-    { key: "skin_ooc",       label: "Active leukemia (AML/MDS, ALL), MPN, or bone marrow failure (BMF) — testing performed out of country (OOC)", specimen: "skin" },
+    { key: "skin_ooc",       label: "Active leukemia (AML/MDS, ALL), MPN, or bone marrow failure (BMF), with testing performed out of country (OOC)", specimen: "skin" },
     { key: "skin_lymph4",    label: "Active lymphoid malignancy, stage IV with bone marrow involvement", specimen: "skin" },
-    { key: "buccal_lymph",   label: "Active lymphoma (stage I, II, III) — testing performed out of country (OOC)", specimen: "buccal" },
+    { key: "buccal_lymph",   label: "Active lymphoma (stage I, II, III), with testing performed out of country (OOC)", specimen: "buccal" },
     { key: "blood_remission", label: "Hematologic malignancy now in remission", specimen: "blood" },
-    { key: "blood_chronic",  label: "Chronic leukemia, myeloma, or other hematologic disorder (e.g. MGUS, lymphocytosis) — testing performed in Ontario (ON)", specimen: "blood" },
+    { key: "blood_chronic",  label: "Chronic leukemia, myeloma, or other hematologic disorder (e.g. MGUS, lymphocytosis), with testing performed in Ontario (ON)", specimen: "blood" },
     { key: "blood_auto",     label: "Patient had an autologous stem cell transplant", specimen: "blood" }
 ];
 
