@@ -88,7 +88,9 @@ Key functions:
 - `searchDiagnoses()` — ranks matches: name → synonym → main-section criteria text
 - `getCriteriaGroups()` — main section + `dxAlsoCheck` sections + general criteria
   (folded), each shown under its own heading
-- `selectDx()` / `calcElig()` (in `ui.js`) — render criteria and the verdict
+- `selectDx()` / `setEligAnswer()` / `calcElig()` (in `ui.js`) — render criteria, the
+  question(s) and the verdict. The Ashkenazi Jewish panel has its own question, shown only
+  after "No" to everything else; "Yes" there gives a 9-variant-panel-only verdict
 
 ### Tab 2 — Solid Tumour Variants, Germline Confirmation (`js/germline.js`)
 

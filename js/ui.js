@@ -38,7 +38,9 @@ function selectDx(dx) {
 
     // Every section this cancer appears in, each under its own heading. The general
     // criteria apply to any cancer, so they are there too but start folded.
-    const groups = getCriteriaGroups(dx).map(g => {
+    const allGroups = getCriteriaGroups(dx);
+    const hasAJ = allGroups.some(g => g.key === 'AshkenaziJewish');
+    const groups = allGroups.map(g => {
         const list = `<ul class="o-crit">${g.criteria.map(q => `<li>${q}</li>`).join('')}</ul>`;
         return g.key === 'General' && dxMapping[dx] !== 'General'
             ? `<details class="o-crit-group o-crit-general"><summary>General criteria — apply to any cancer (${g.criteria.length})</summary>${list}</details>`
@@ -50,43 +52,60 @@ function selectDx(dx) {
     container.innerHTML = `
         <div class="o-crit-label">CCO eligibility criteria for this diagnosis</div>
         ${groups}
-        <div class="o-q">
-            <p class="o-q-prompt">Does this case meet one or more of the above criteria, in any section?</p>
-            <div class="o-yn">
-                <button id="eligYesBtn" onclick="setEligAnswer('yes')" class="o-yn-btn">Yes</button>
-                <button id="eligNoBtn" onclick="setEligAnswer('no')" class="o-yn-btn">No</button>
-            </div>
-        </div>`;
+        ${eligQuestion('main', hasAJ
+            ? 'Does this case meet one or more of the above criteria, in any section other than the Ashkenazi Jewish panel?'
+            : 'Does this case meet one or more of the above criteria, in any section?')}
+        ${hasAJ ? `<div id="eligAJ" class="hidden">${eligQuestion('aj', 'Does this case meet the Ashkenazi Jewish panel criterion?')}</div>` : ''}`;
 
     const result = document.getElementById('eligFinalResult');
     if (result) { result.classList.add('hidden'); result.innerHTML = ''; result.className = 'hidden'; }
 }
 
-function setEligAnswer(val) {
-    const yesBtn = document.getElementById('eligYesBtn');
-    const noBtn  = document.getElementById('eligNoBtn');
-    if (yesBtn && noBtn) {
-        yesBtn.className = 'o-yn-btn' + (val === 'yes' ? ' is-yes-on' : '');
-        noBtn.className  = 'o-yn-btn' + (val === 'no'  ? ' is-no-on'  : '');
+function eligQuestion(which, prompt) {
+    return `<div class="o-q">
+            <p class="o-q-prompt">${prompt}</p>
+            <div class="o-yn" data-elig="${which}">
+                <button onclick="setEligAnswer('yes', '${which}')" class="o-yn-btn">Yes</button>
+                <button onclick="setEligAnswer('no', '${which}')" class="o-yn-btn">No</button>
+            </div>
+        </div>`;
+}
+
+// The Ashkenazi Jewish question ('aj') only appears once every other criterion has been
+// answered No, because v4.0 offers that panel only to patients who meet none of them.
+function setEligAnswer(val, which = 'main') {
+    const mark = (q, v) => {
+        const btns = document.querySelectorAll(`[data-elig="${q}"] .o-yn-btn`);
+        if (!btns.length) return;
+        btns[0].className = 'o-yn-btn' + (v === 'yes' ? ' is-yes-on' : '');
+        btns[1].className = 'o-yn-btn' + (v === 'no'  ? ' is-no-on'  : '');
+    };
+    mark(which, val);
+    const aj = document.getElementById('eligAJ');
+    if (which === 'aj') { calcElig(val === 'yes' ? 'aj' : 'no'); return; }
+    if (aj) {
+        mark('aj', null);
+        aj.classList.toggle('hidden', val !== 'no');
+        if (val === 'no') { calcElig(null); return; }   // wait for the second answer
     }
     calcElig(val);
 }
 
-function calcElig(val) {
+// outcome: 'yes' | 'aj' (only the Ashkenazi Jewish criterion is met) | 'no' | null
+function calcElig(outcome) {
     const result = document.getElementById('eligFinalResult');
     if (!result) return;
-    result.classList.remove('hidden');
-    if (val === 'yes') {
-        result.className = 'o-verdict is-success fade-in';
-        result.innerHTML = `
-            <span class="o-verdict-badge">Confirmed</span>
-            <span class="o-verdict-text">Patient meets Provincial HCT criteria.</span>`;
-    } else if (val === 'no') {
-        result.className = 'o-verdict is-danger fade-in';
-        result.innerHTML = `
-            <span class="o-verdict-badge">Not Met</span>
-            <span class="o-verdict-text">Does not meet any of the criteria listed for this diagnosis.</span>`;
-    }
+    const verdicts = {
+        yes: ['is-success', 'Confirmed', 'Patient meets Provincial HCT criteria.'],
+        aj:  ['is-success', 'Confirmed — 9-variant panel only', 'Patient meets the Provincial HCT criterion for the Ashkenazi Jewish panel only. This tests 9 specific variants; it is not a full gene panel.'],
+        no:  ['is-danger', 'Not Met', 'Does not meet any of the criteria listed for this diagnosis.']
+    };
+    if (!verdicts[outcome]) { result.className = 'hidden'; result.innerHTML = ''; return; }
+    const [cls, badge, text] = verdicts[outcome];
+    result.className = `o-verdict ${cls} fade-in`;
+    result.innerHTML = `
+            <span class="o-verdict-badge">${badge}</span>
+            <span class="o-verdict-text">${text}</span>`;
 }
 
 function resetEligibility() {

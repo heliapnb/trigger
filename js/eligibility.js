@@ -367,12 +367,15 @@ function getCriteriaForDx(dx) {
 }
 
 // Every group of criteria a diagnosis can meet: its main section, then any other
-// section it appears in, then the general criteria, which apply to every cancer.
+// section it appears in, then the general criteria, which apply to every cancer. The
+// Ashkenazi Jewish panel comes last: it is only for patients who meet none of the others.
 function getCriteriaGroups(dx) {
     const main = dxMapping[dx];
     if (!main) return [];
-    const keys = [main, ...(dxAlsoCheck[dx] || [])];
+    const also = dxAlsoCheck[dx] || [];
+    const keys = [main, ...also.filter(k => k !== "AshkenaziJewish")];
     if (main !== "General") keys.push("General");
+    if (also.includes("AshkenaziJewish")) keys.push("AshkenaziJewish");
     return keys.map(key => ({
         key,
         title: dxAlsoCheckTitles[dx]?.[key] || dxCategoryTitles[key],
