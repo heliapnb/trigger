@@ -1119,6 +1119,11 @@
       white-space: nowrap;
     }
     .o-td-badge.is-success { background: var(--success); }
+    .o-td-badge.is-founder { background: var(--ink); white-space: normal; letter-spacing: 0.06em; padding: 3px 7px; }
+    .o-cv-line .o-cv-pill { white-space: normal; max-width: 100%; box-sizing: border-box; }
+    .o-founder-tag { margin-top: 6px; }
+    .o-vcard-title .o-founder-tag { margin-top: 0; }
+    .o-founder-aka { font-size: 11px; color: var(--mute); margin-top: 3px; }
     .o-td-badge.is-danger { background: var(--danger); }
     .o-td-badge.is-warn { background: var(--warn); }
     .o-td-badge.is-mute { background: var(--mute); }
@@ -1960,7 +1965,8 @@
       <h2 class="o-sh">Known Founder Variants</h2>
     </div>
     <div class="o-page">
-      <p>A founder variant is more common in a particular population because it was passed down from a shared ancestor. Use this list to answer the question “Is this a known founder variant?” in the Solid Tumour Variants section.</p>
+      <p>A founder variant is more common in a particular population because it was passed down from a shared ancestor. The Solid Tumour Variants section and its Local Workflow recognise the variants below automatically, label them, and take this into account in the recommendation.</p>
+      <p>A name in parentheses is another name for the same variant. You can enter either one; the first is the name used in ClinVar.</p>
       <div class="o-table-wrap o-founder">
         <table class="o-table">
           <thead><tr><th scope="col">Gene</th><th scope="col">Variant (cDNA)</th></tr></thead>
@@ -2190,7 +2196,7 @@
         <li>Enter the gene and the cDNA change for each variant found in the tumour, for example <span class="gene">BRCA1</span> <span class="mono">c.5266dupC</span>. <strong>Enter only the c. change; do not include the protein change (p.).</strong> Use “+ Add another variant” for more.</li>
         <li>Click <strong>Look Up in ClinVar</strong>. If the classification has already been confirmed, you can click <strong>Skip (Genes Only)</strong> instead.</li>
         <li>If ClinVar can’t classify a variant automatically (not found or conflicting), check it yourself using the links provided and mark it as P/LP or not.</li>
-        <li>Answer any questions that appear for each variant (for example the tumour type or age at diagnosis). The known founder variants are listed in the <strong>Founder Variants</strong> tab.</li>
+        <li>Answer any questions that appear for each variant (for example the tumour type or age at diagnosis). Known founder variants listed in the <strong>Founder Variants</strong> tab are recognised and labelled automatically.</li>
         <li>Read the recommendation for each variant in the summary table, with its rationale and references, and the overall recommendation below it.</li>
       </ol>
 

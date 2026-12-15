@@ -117,7 +117,11 @@ Key data objects:
 - `otherGenes` — autocomplete/italics only; no special rules
 - `Q_*` — shared flowchart questions
 - `founderVariants` — the founder list from the flowchart file, shown in the Founder
-  Variants tab (`sec-founder`) for reference only; variants are not matched against it
+  Variants tab (`sec-founder`). `matchFounder()` recognises a typed variant under either
+  name (`name` = ClinVar's, `aka` = another name for the same variant): ClinVar is
+  searched by `name`, the founder question is answered automatically, and a listed variant
+  ClinVar leaves unresolved (conflicting / not found) starts as P/LP, which the user can
+  change. Variants not on the list still get the question
 - `REFS` — sources (ESMO 2022, CCO v4.0, ASCO 2024, UKCGG/CanVIG 2026). Each
   recommendation cites only the guidelines that cover it: `ALL_SOURCES` by
   default, per-gene `refs` overrides, `ageGeneRefs`, `BRAIN_REFS`, and

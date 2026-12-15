@@ -426,9 +426,19 @@ function showPolyposisTable() {
 
 // ─── FOUNDER VARIANTS UI ─────────────────────────────────────────────────────
 
-document.getElementById('founderRows').innerHTML = founderVariants.map(({ gene, variants }) =>
-    `<tr><td><span class="gene">${gene}</span></td><td>${variants.map(v => `<div class="coding">${v.replace('>', '&gt;')}</div>`).join('')}</td></tr>`
+// One row per gene; another name for the same variant goes in parentheses.
+document.getElementById('founderRows').innerHTML = [...new Set(founderVariants.map(f => f.gene))].map(gene =>
+    `<tr><td><span class="gene">${gene}</span></td><td>${founderVariants.filter(f => f.gene === gene)
+        .map(f => `<div class="coding">${escHtml(f.aka ? `${f.name} (${f.aka})` : f.name)}</div>`).join('')}</td></tr>`
 ).join('');
+
+// Badge for a variant on the founder list, with ClinVar's name if another was typed
+function founderBadge(state) {
+    const f = matchFounder(state);
+    if (!f) return '';
+    const otherName = f.aka && clinvarCoding(state.coding).toLowerCase() === f.aka.toLowerCase();
+    return `<div class="o-founder-tag"><span class="o-td-badge is-founder">Founder variant</span>${otherName ? `<div class="o-founder-aka">ClinVar name: ${escHtml(f.name)}</div>` : ''}</div>`;
+}
 
 
 // ─── GERMLINE UI ─────────────────────────────────────────────────────────────
@@ -692,6 +702,8 @@ function variantNeedsCard(state, v = 'std') {
 function renderVariantCard(state, idx, v) {
     const { gene, coding, clinvarDone, clinvarClass, clinvarSignificance, clinvarId, clinvarTotal, clinvarSummary, plpConfirmed } = state;
 
+    const founder = matchFounder(state);
+
     // ── ClinVar section ──
     let clinvarHtml = '';
     if (!clinvarDone && plpConfirmed === null) {
@@ -718,11 +730,13 @@ function renderVariantCard(state, idx, v) {
             : clinvarSignificance === 'conflicting'
                 ? 'ClinVar submitters have reported conflicting classifications for this variant, so it cannot be classified automatically.'
                 : `ClinVar’s classification for this variant (${clinvarClass}) could not be interpreted automatically.`;
-        const clinvarSearchUrl = `https://www.ncbi.nlm.nih.gov/clinvar/?term=${encodeURIComponent(`${gene}[gene] ${clinvarCoding(coding)}`)}`;
+        const clinvarSearchUrl = `https://www.ncbi.nlm.nih.gov/clinvar/?term=${encodeURIComponent(`${gene}[gene] ${clinvarCoding(founder ? founder.name : coding)}`)}`;
         plpButtons = `
             <div class="o-vcard-section">
                 <p class="o-cv-note">${reason}</p>
-                <p class="o-cv-note">Please confirm variant pathogenicity by searching <a href="${clinvarSearchUrl}" target="_blank" rel="noopener">ClinVar</a> manually, searching Varsome, or using other resources as you see fit, and indicate the classification below.</p>
+                ${founder
+                    ? `<p class="o-cv-note"><strong>This is a known founder variant, so it is treated as P/LP.</strong> CCO v4.0 gives known founder variants as an example of variants that may be clearly pathogenic or likely pathogenic. If you disagree after checking <a href="${clinvarSearchUrl}" target="_blank" rel="noopener">ClinVar</a> or other resources, change the classification below.</p>`
+                    : `<p class="o-cv-note">Please confirm variant pathogenicity by searching <a href="${clinvarSearchUrl}" target="_blank" rel="noopener">ClinVar</a> manually, searching Varsome, or using other resources as you see fit, and indicate the classification below.</p>`}
                 <div class="o-extbtns">
                     <a href="https://varsome.com/" target="_blank" rel="noopener" class="o-extbtn">Varsome  ↗</a>
                 </div>
@@ -742,6 +756,7 @@ function renderVariantCard(state, idx, v) {
                 <div class="o-vcard-title">
                     <span class="gene">${gene}</span>
                     <span class="coding">${coding}</span>
+                    ${founderBadge(state)}
                 </div>
             </div>
             <div class="o-vcard-body">
@@ -834,7 +849,7 @@ function updateResultsPanel(v = 'std') {
 
         return `<tr>
             <td><span class="gene">${gene}</span></td>
-            <td><span class="coding">${coding}</span></td>
+            <td><span class="coding">${coding}</span>${founderBadge(state)}</td>
             <td>${cvCell}</td>
             <td>${recCell}</td>
         </tr>`;
