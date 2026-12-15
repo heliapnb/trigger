@@ -4,12 +4,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-TIGER (Tumour Informed Germline Evaluation Recommendations) is a clinical decision support web application (v2.1) for hereditary cancer / HCT (Hematopoietic Cell Transplantation) workflows. It is a static site with no build step — plain HTML, CSS, and JavaScript split across multiple files.
+TRIGGER (Triage Resource Integrating Guidelines for Germline Evaluation and Referral) is a clinical decision support web application (v2.1) for hereditary cancer / HCT (Hematopoietic Cell Transplantation) workflows. It is a static site with no build step — plain HTML, CSS, and JavaScript split across multiple files.
 
-The tool was called OCTANE until December 2026. The repo (then
-`octaneweb`) and live URL were renamed too. The old name remains on purpose in the
+The tool was called OCTANE until December 2026 (then briefly TIGER). The repo (then
+`octaneweb`) and live URL were renamed too; the small `octaneweb` repo that exists now
+only redirects the old address to the new one. The old name remains on purpose in the
 workflow file `format` values and `localStorage` keys (`octane…`): changing those would
-break saved workflows and downloaded files. Everything users see says TIGER.
+break saved workflows and downloaded files. Everything users see says TRIGGER.
 
 ## Running the App
 
@@ -23,7 +24,7 @@ python3 -m http.server 8000
 ## Deployment / Publishing
 
 The repo is **public**. The live app is served by GitHub Pages from the `live`
-branch at **https://heliapnb.github.io/tiger/**.
+branch at **https://heliapnb.github.io/trigger/**.
 
 - **All work happens on `main`.** Commit there as normal; pushing `main` does
   *not* change the live site.
@@ -92,7 +93,7 @@ Key functions:
 ### Tab 2 — Solid Tumour Variants, Germline Confirmation (`js/germline.js`)
 
 Takes gene + cDNA variants, looks each up in ClinVar, and returns RECOMMENDED /
-REFER TO CLINICAL JUDGEMENT (NF1 only) / NOT REQUIRED by walking the **TIGER solid-tumour flowchart** (source:
+REFER TO CLINICAL JUDGEMENT (NF1 only) / NOT REQUIRED by walking the **TRIGGER solid-tumour flowchart** (source:
 `OCTANE criteria/OCTANE flowchart.pptx`, outside this repo): P/LP tumour variant →
 main gene list or known founder variant → age-dependent genes (≤30y, then Box A
 or clinical suspicion) → any other clinical suspicion. CCO eligibility is not

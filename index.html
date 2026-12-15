@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TIGER — Clinical Decision Support</title>
+  <title>TRIGGER — Clinical Decision Support</title>
 
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 
@@ -1795,8 +1795,8 @@
 <header class="o-header">
   <div class="o-header-left">
     <button class="o-menu-btn" id="menuBtn" onclick="toggleNav(true)" aria-label="Open menu" aria-controls="sideNav" aria-expanded="false"><i class="fas fa-bars" aria-hidden="true"></i></button>
-    <a href="" class="o-brand" aria-label="TIGER — Tumour Informed Germline Evaluation Recommendations">
-      <img src="assets/tiger-logo.png" alt="TIGER — Tumour Informed Germline Evaluation Recommendations" class="o-logo">
+    <a href="" class="o-brand" aria-label="TRIGGER — Triage Resource Integrating Guidelines for Germline Evaluation and Referral">
+      <img src="assets/trigger-logo.png" alt="TRIGGER — Triage Resource Integrating Guidelines for Germline Evaluation and Referral" class="o-logo">
     </a>
   </div>
   <div class="o-header-right">
@@ -1826,7 +1826,7 @@
   <div class="o-nav-group">Help</div>
   <button onclick="switchTab('faq')" id="tab-faq" class="o-nav-item" title="Frequently Asked Questions">
     <i class="fas fa-circle-question" aria-hidden="true"></i><span class="o-nav-label">FAQ</span></button>
-  <button onclick="switchTab('about')" id="tab-about" class="o-nav-item" title="About TIGER">
+  <button onclick="switchTab('about')" id="tab-about" class="o-nav-item" title="About TRIGGER">
     <i class="fas fa-circle-info" aria-hidden="true"></i><span class="o-nav-label">About</span></button>
 </nav>
 <div class="o-side-backdrop" onclick="toggleNav(false)"></div>
@@ -1933,7 +1933,7 @@
     <input type="file" id="wfFileInput" accept=".json,application/json" class="hidden" onchange="loadWorkflowFile(this)">
 
     <footer style="margin: 24px auto 0; padding-top: 16px; text-align: center; font-size: 11px; color: #94a3b8; line-height: 1.5; border-top: 1px solid #e2e8f0;">
-      A local workflow is an editable copy of the TIGER solid-tumour flowchart. Workflows saved on this computer stay in this browser, and downloaded files stay wherever you keep them — nothing is sent anywhere.
+      A local workflow is an editable copy of the TRIGGER solid-tumour flowchart. Workflows saved on this computer stay in this browser, and downloaded files stay wherever you keep them — nothing is sent anywhere.
       Variant classifications retrieved from
       <a href="https://www.ncbi.nlm.nih.gov/clinvar/" target="_blank" rel="noopener noreferrer" style="color: #2563eb; text-decoration: none;">NCBI ClinVar</a>.
     </footer>
@@ -2013,7 +2013,7 @@
       <h3 class="o-page-h">General</h3>
       <details class="o-faq">
         <summary>Can I use this tool to make clinical decisions?</summary>
-        <p>No. TIGER is an unvalidated prototype made available for evaluation and feedback only. It has not been approved or endorsed by Ontario Health – Cancer Care Ontario and must not be used to guide patient care, testing decisions or clinical management. Always refer to the current published criteria and consult your clinical genetics service.</p>
+        <p>No. TRIGGER is an unvalidated prototype made available for evaluation and feedback only. It has not been approved or endorsed by Ontario Health – Cancer Care Ontario and must not be used to guide patient care, testing decisions or clinical management. Always refer to the current published criteria and consult your clinical genetics service.</p>
       </details>
       <details class="o-faq">
         <summary>Is any patient information stored or sent anywhere?</summary>
@@ -2025,7 +2025,7 @@
       </details>
       <details class="o-faq">
         <summary>Which guidelines does the tool follow?</summary>
-        <p>The eligibility tab follows the Hereditary Cancer Testing Eligibility Criteria v4.0 (Ontario Health – Cancer Care Ontario, June 2026). The solid tumour tab follows the TIGER solid-tumour flowchart, informed by ESMO 2022 (Kuzbari et al.), CCO v4.0, ASCO 2024 (Ricker et al.) and the UKCGG/CanVIG-UK 2026 framework (McVeigh et al.). The hematologic tab follows the hereditary hematologic malignancy flowcharts, informed by NSGC 2025, UKCGG/CanGene-CanVar 2026 and 2023, ASCO 2024 and Park 2022. See the <a href="#" onclick="switchTab('about'); return false;">About</a> tab for links.</p>
+        <p>The eligibility tab follows the Hereditary Cancer Testing Eligibility Criteria v4.0 (Ontario Health – Cancer Care Ontario, June 2026). The solid tumour tab follows the TRIGGER solid-tumour flowchart, informed by ESMO 2022 (Kuzbari et al.), CCO v4.0, ASCO 2024 (Ricker et al.) and the UKCGG/CanVIG-UK 2026 framework (McVeigh et al.). The hematologic tab follows the hereditary hematologic malignancy flowcharts, informed by NSGC 2025, UKCGG/CanGene-CanVar 2026 and 2023, ASCO 2024 and Park 2022. See the <a href="#" onclick="switchTab('about'); return false;">About</a> tab for links.</p>
       </details>
 
       <h3 class="o-page-h">Eligibility criteria</h3>
@@ -2082,7 +2082,7 @@
       <h3 class="o-page-h">Local workflow</h3>
       <details class="o-faq">
         <summary>What is the difference between the Solid Tumour tab and the Local Workflow tab?</summary>
-        <p>The Solid Tumour tab always follows the TIGER flowchart and cannot be changed. The Local Workflow tab starts as a copy of the same flowchart that you can edit to match your centre’s criteria — adding or removing genes, changing a gene’s conditions, the age cutoff or Box A — and then run variants against your version. The Hematologic Malignancies section has its own Local Workflow, which works the same way for the hematologic flowcharts; the two are saved and shared separately.</p>
+        <p>The Solid Tumour tab always follows the TRIGGER flowchart and cannot be changed. The Local Workflow tab starts as a copy of the same flowchart that you can edit to match your centre’s criteria — adding or removing genes, changing a gene’s conditions, the age cutoff or Box A — and then run variants against your version. The Hematologic Malignancies section has its own Local Workflow, which works the same way for the hematologic flowcharts; the two are saved and shared separately.</p>
       </details>
       <details class="o-faq">
         <summary>Where are my saved workflows kept? Can I lose them?</summary>
@@ -2109,18 +2109,18 @@
     </div>
 
     <footer style="margin: 24px auto 0; padding-top: 16px; text-align: center; font-size: 11px; color: #94a3b8; line-height: 1.5; border-top: 1px solid #e2e8f0;">
-      TIGER is an unvalidated prototype — not for clinical use.
+      TRIGGER is an unvalidated prototype — not for clinical use.
     </footer>
   </section>
 
   <!-- ─── ABOUT ────────────────────────────────────────────── -->
   <section id="sec-about" class="o-section is-hidden">
     <div class="o-sh-row">
-      <h2 class="o-sh">About TIGER</h2>
+      <h2 class="o-sh">About TRIGGER</h2>
     </div>
 
     <div class="o-page">
-      <p class="o-page-lead">TIGER (Tumour Informed Germline Evaluation Recommendations) is a clinical decision support prototype for hereditary cancer genetic testing. It brings together, in one place, the Ontario eligibility criteria for germline testing, recommendations on when a variant found in a tumour should be confirmed with germline testing, and panel selection for hereditary hematologic malignancies.</p>
+      <p class="o-page-lead">TRIGGER (Triage Resource Integrating Guidelines for Germline Evaluation and Referral) is a clinical decision support prototype for hereditary cancer genetic testing. It brings together, in one place, the Ontario eligibility criteria for germline testing, recommendations on when a variant found in a tumour should be confirmed with germline testing, and panel selection for hereditary hematologic malignancies.</p>
       <p>It is designed for clinicians, genetic counsellors and laboratory staff. Each recommendation shows its reasoning and the guidelines it is based on.</p>
       <p class="o-page-warn"><strong>Prototype — not for clinical use.</strong> This tool has not been validated or approved, and must not be used to guide patient care. Always refer to the current published criteria and consult your clinical genetics service.</p>
 
@@ -2132,7 +2132,7 @@
         </div>
         <div class="o-about-card">
           <div class="o-about-card-title">Solid Tumour Variants</div>
-          <p>For variants found in a solid tumour, looks up each variant in ClinVar and recommends whether germline confirmation is needed, following the TIGER solid-tumour flowchart.</p>
+          <p>For variants found in a solid tumour, looks up each variant in ClinVar and recommends whether germline confirmation is needed, following the TRIGGER solid-tumour flowchart.</p>
         </div>
         <div class="o-about-card">
           <div class="o-about-card-title">Local Workflows</div>
@@ -2224,7 +2224,7 @@
     </div>
 
     <footer style="margin: 24px auto 0; padding-top: 16px; text-align: center; font-size: 11px; color: #94a3b8; line-height: 1.5; border-top: 1px solid #e2e8f0;">
-      TIGER is an unvalidated prototype — not for clinical use.
+      TRIGGER is an unvalidated prototype — not for clinical use.
     </footer>
   </section>
 

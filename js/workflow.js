@@ -1,5 +1,5 @@
 // --- LOCAL SOLID-TUMOUR WORKFLOW (pure, no DOM) ---
-// A local workflow is an editable copy of the TIGER solid-tumour flowchart, used by
+// A local workflow is an editable copy of the TRIGGER solid-tumour flowchart, used by
 // the Local Workflow tab. Its shape is fixed — P/LP tumour variant → main gene list or
 // known founder variant → age-dependent genes (age cutoff, then Box A or clinical
 // suspicion) → any other clinical suspicion — and users edit what is inside the boxes:
@@ -13,7 +13,7 @@
 
 const WORKFLOW_FORMAT = 'octane-solid-tumour-workflow';
 const WORKFLOW_SCHEMA = 1;
-const ORIGINAL_WORKFLOW_NAME = 'Original TIGER workflow';
+const ORIGINAL_WORKFLOW_NAME = 'Original TRIGGER workflow';
 const ORIGINAL_MAX_AGE = 30;
 
 const CONDITION_TYPES = {
@@ -186,7 +186,7 @@ function validateWorkflow(obj) {
     };
 
     if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return { ok: false, errors: ['This is not a workflow file.'] };
-    if (obj.format !== WORKFLOW_FORMAT) return { ok: false, errors: ['This is not a TIGER solid-tumour workflow file.'] };
+    if (obj.format !== WORKFLOW_FORMAT) return { ok: false, errors: ['This is not a TRIGGER solid-tumour workflow file.'] };
     if (obj.schema !== WORKFLOW_SCHEMA) return { ok: false, errors: ['This workflow file was made by a different version of the tool.'] };
 
     const seen = new Set();
@@ -314,7 +314,7 @@ function evaluateWorkflowVariant(wf, state) {
             refs = [local];
             const conds = entry.conditions.map(c => escHtml(describeCondition(c)));
             rationale = `The local workflow recommends germline confirmation for ${gene} tumour variants${conds.length ? ` (${conds.join('; ')})` : ' in any tumour context'}. ` +
-                (rule ? 'This rule differs from the built-in TIGER workflow.' : 'This gene is not on the built-in TIGER main gene list.');
+                (rule ? 'This rule differs from the built-in TRIGGER workflow.' : 'This gene is not on the built-in TRIGGER main gene list.');
         }
 
         let met = true;
@@ -367,9 +367,9 @@ function evaluateWorkflowVariant(wf, state) {
             if (age === 'yes') {
                 if (ageOriginal) return recommended('Tumour diagnosed at ≤30 years.',
                     endorsement(gene, ageGeneRefs[gene], gene, ' in tumours diagnosed at or below 30 years'), ageGeneRefs[gene]);
-                const why = !ageGenes.includes(gene) ? 'This gene is not on the built-in TIGER age-dependent gene list.'
-                    : maxAge !== ORIGINAL_MAX_AGE ? `The built-in TIGER workflow uses an age cutoff of ${ORIGINAL_MAX_AGE} years.`
-                    : `The age-criterion exception for ${gene} differs from the built-in TIGER workflow.`;
+                const why = !ageGenes.includes(gene) ? 'This gene is not on the built-in TRIGGER age-dependent gene list.'
+                    : maxAge !== ORIGINAL_MAX_AGE ? `The built-in TRIGGER workflow uses an age cutoff of ${ORIGINAL_MAX_AGE} years.`
+                    : `The age-criterion exception for ${gene} differs from the built-in TRIGGER workflow.`;
                 return recommended(`Tumour diagnosed at ≤${maxAge} years.`,
                     `The local workflow recommends germline confirmation for ${gene} tumour variants in tumours diagnosed at or below ${maxAge} years. ${why}`, [local]);
             }
@@ -444,5 +444,5 @@ function writeWorkflowStore(store, key = WORKFLOW_STORE_KEY) {
     }
 }
 
-const workflowFileName = (wf, suffix = '.tiger-workflow.json') =>
+const workflowFileName = (wf, suffix = '.trigger-workflow.json') =>
     (wf.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'workflow') + suffix;
