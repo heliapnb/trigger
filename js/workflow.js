@@ -278,6 +278,7 @@ function evaluateWorkflowVariant(wf, state) {
     const { gene, plpConfirmed, answers } = state;
     const local = localWorkflowRef(wf);
     const questions = [];
+    const listedFounder = matchFounder(state);
     const ask = q => { questions.push(q); return answers[q.key]; };
     const pending = () => ({ questions, result: { pending: true } });
     const done = result => ({ questions, result: { pending: false, ...result } });
@@ -297,7 +298,8 @@ function evaluateWorkflowVariant(wf, state) {
     if (plpConfirmed === null) return { questions, result: null };
     if (plpConfirmed === false) return done({
         rec: 'NOT REQUIRED', color: 'slate', icon: 'fa-ban', sub: 'Variant not classified as P/LP.',
-        rationale: 'Germline follow-up is not required for tumour variants that are not pathogenic or likely pathogenic.', refs: []
+        rationale: 'Germline follow-up is not required for tumour variants that are not pathogenic or likely pathogenic.', refs: [],
+        note: listedFounder ? FOUNDER_NOT_PLP_NOTE : ''
     });
 
     // Step — main gene list, or a known founder variant
@@ -317,6 +319,8 @@ function evaluateWorkflowVariant(wf, state) {
             rationale = `The local workflow recommends germline confirmation for ${gene} tumour variants${conds.length ? ` (${conds.join('; ')})` : ' in any tumour context'}. ` +
                 (rule ? 'This rule differs from the built-in TRIGGER workflow.' : 'This gene is not on the built-in TRIGGER main gene list.');
         }
+
+        if (listedFounder) rationale += ' This is also a known founder variant.';
 
         let met = true;
         for (const c of entry.conditions) {
@@ -339,7 +343,7 @@ function evaluateWorkflowVariant(wf, state) {
         failRefs = [local];
     }
 
-    const founder = ask(Q_FOUNDER);
+    const founder = listedFounder ? 'yes' : ask(Q_FOUNDER);
     if (!founder) return pending();
     if (founder === 'yes') return recommended('Known founder variant.',
         'The variant is a known founder variant. CCO recognises known founder variants as tumour-detected variants that may be clearly pathogenic and warrant germline testing.', [REFS.cco]);

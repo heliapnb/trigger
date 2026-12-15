@@ -1095,6 +1095,10 @@
       margin-top: 6px;
       line-height: 1.6;
     }
+    .o-founder { max-width: 560px; margin-top: 18px; }
+    .o-founder .o-table th:first-child, .o-founder .o-table td:first-child { width: 32%; }
+    .o-founder .o-table th:last-child, .o-founder .o-table td:last-child { width: 68%; }
+    .o-founder .o-table .coding { font-size: 15px; line-height: 1.75; }
     .o-table .refs {
       margin-top: 8px;
       display: flex;
@@ -1115,6 +1119,11 @@
       white-space: nowrap;
     }
     .o-td-badge.is-success { background: var(--success); }
+    .o-td-badge.is-founder { background: var(--ink); white-space: normal; letter-spacing: 0.06em; padding: 3px 7px; }
+    .o-cv-line .o-cv-pill { white-space: normal; max-width: 100%; box-sizing: border-box; }
+    .o-founder-tag { margin-top: 6px; }
+    .o-vcard-title .o-founder-tag { margin-top: 0; }
+    .o-founder-aka { font-size: 11px; color: var(--mute); margin-top: 3px; }
     .o-td-badge.is-danger { background: var(--danger); }
     .o-td-badge.is-warn { background: var(--warn); }
     .o-td-badge.is-mute { background: var(--mute); }
@@ -1827,6 +1836,8 @@
     <i class="fas fa-microscope" aria-hidden="true"></i><span class="o-nav-label">Solid Tumour Variants</span></button>
   <button onclick="switchTab('local')" id="tab-local" class="o-nav-item is-sub" title="Solid Tumour Variants: Local Workflow">
     <i class="fas fa-code-branch" aria-hidden="true"></i><span class="o-nav-label">Local Workflow</span></button>
+  <button onclick="switchTab('founder')" id="tab-founder" class="o-nav-item is-sub" title="Solid Tumour Variants: Known Founder Variants">
+    <i class="fas fa-dna" aria-hidden="true"></i><span class="o-nav-label">Founder Variants</span></button>
   <button onclick="switchTab('hhm')" id="tab-hhm" class="o-nav-item" title="Hematologic Malignancies">
     <i class="fas fa-droplet" aria-hidden="true"></i><span class="o-nav-label">Hematologic Malignancies</span></button>
   <button onclick="switchTab('hlocal')" id="tab-hlocal" class="o-nav-item is-sub" title="Hematologic Malignancies: Local Workflow">
@@ -1946,6 +1957,23 @@
       Variant classifications retrieved from
       <a href="https://www.ncbi.nlm.nih.gov/clinvar/" target="_blank" rel="noopener noreferrer" style="color: #2563eb; text-decoration: none;">NCBI ClinVar</a>.
     </footer>
+  </section>
+
+  <!-- ─── FOUNDER VARIANTS (rows rendered from founderVariants in germline.js) ─── -->
+  <section id="sec-founder" class="o-section is-hidden">
+    <div class="o-sh-row">
+      <h2 class="o-sh">Known Founder Variants</h2>
+    </div>
+    <div class="o-page">
+      <p>A founder variant is more common in a particular population because it was passed down from a shared ancestor. The Solid Tumour Variants section and its Local Workflow recognise the variants below automatically, label them, and take this into account in the recommendation.</p>
+      <p>A name in parentheses is another name for the same variant. You can enter either one; the first is the name used in ClinVar.</p>
+      <div class="o-table-wrap o-founder">
+        <table class="o-table">
+          <thead><tr><th scope="col">Gene</th><th scope="col">Variant (cDNA)</th></tr></thead>
+          <tbody id="founderRows"></tbody>
+        </table>
+      </div>
+    </div>
   </section>
 
   <!-- ─── HEMATOLOGIC MALIGNANCIES ─────────────────────────── -->
@@ -2168,7 +2196,7 @@
         <li>Enter the gene and the cDNA change for each variant found in the tumour, for example <span class="gene">BRCA1</span> <span class="mono">c.5266dupC</span>. <strong>Enter only the c. change; do not include the protein change (p.).</strong> Use “+ Add another variant” for more.</li>
         <li>Click <strong>Look Up in ClinVar</strong>. If the classification has already been confirmed, you can click <strong>Skip (Genes Only)</strong> instead.</li>
         <li>If ClinVar can’t classify a variant automatically (not found or conflicting), check it yourself using the links provided and mark it as P/LP or not.</li>
-        <li>Answer any questions that appear for each variant (for example the tumour type or age at diagnosis).</li>
+        <li>Answer any questions that appear for each variant (for example the tumour type or age at diagnosis). Known founder variants listed in the <strong>Founder Variants</strong> tab are recognised and labelled automatically.</li>
         <li>Read the recommendation for each variant in the summary table, with its rationale and references, and the overall recommendation below it.</li>
       </ol>
 

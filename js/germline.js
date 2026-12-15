@@ -148,8 +148,38 @@ const otherGenes = [
 
 const allGenes = [...new Set([...Object.keys(mainGenes), ...ageGenes, ...otherGenes])].sort();
 
-// Flowchart questions shared across genes
-const Q_FOUNDER   = { key: 'founder', title: 'Founder variant', prompt: 'Is this a known founder variant?' };
+// Known founder variants, as listed in the flowchart file (slide 2). `name` is the name
+// ClinVar uses (that is what gets looked up) and `aka` is another name for the same
+// variant: MUTYH is numbered differently on different transcripts, and TERT c.-57T>G is
+// c.-57A>C read from the opposite strand (ClinVar record 242210 gives both names).
+const founderVariants = [
+    { gene: 'APC',    name: 'c.3920T>A' },
+    { gene: 'BRCA1',  name: 'c.68_69delAG' },
+    { gene: 'BRCA1',  name: 'c.5266dupC' },
+    { gene: 'BRCA2',  name: 'c.5946delT' },
+    { gene: 'CHEK2',  name: 'c.1100delC' },
+    { gene: 'CHEK2',  name: 'c.1283C>T' },
+    { gene: 'HOXB13', name: 'c.251G>A' },
+    { gene: 'MSH2',   name: 'c.1906G>C' },
+    { gene: 'MSH6',   name: 'c.3959_3962delCAAG' },
+    { gene: 'MUTYH',  name: 'c.452A>G',  aka: 'c.536A>G' },
+    { gene: 'MUTYH',  name: 'c.1103G>A', aka: 'c.1187G>A' },
+    { gene: 'TERT',   name: 'c.-57A>C',  aka: 'c.-57T>G' },
+    { gene: 'TP53',   name: 'c.1010G>A' }
+];
+
+// The founder-list entry for a typed variant, under any of its names, or undefined.
+function matchFounder({ gene, coding }) {
+    const key = c => clinvarCoding(c).toLowerCase().replace(/\s/g, '');
+    return coding ? founderVariants.find(f => f.gene === gene && [f.name, f.aka].some(n => n && key(n) === key(coding))) : undefined;
+}
+
+// Shown when a variant on the founder list ends up classified as not P/LP
+const FOUNDER_NOT_PLP_NOTE = 'This is a known founder variant, but it is marked as not P/LP. Please check the classification before ruling out germline follow-up.';
+
+// Flowchart questions shared across genes. Q_FOUNDER is only asked when the variant is
+// not on the founder list; a listed variant is recognised automatically.
+const Q_FOUNDER   = { key: 'founder', title: 'Founder variant', prompt: 'Is this a known founder variant?', note: 'This entry does not match the tool’s list (see the Founder Variants tab). Answer Yes only if another source identifies it as a founder variant.' };
 const Q_AGE       = { key: 'age30', title: 'Age at diagnosis', prompt: 'Was the patient 30 years old or younger at the time of this diagnosis?' };
 const Q_BRAIN     = { key: 'brain', title: 'Tumour type: TP53', prompt: 'Is this a brain tumour?', note: 'ESMO: brain tumours may be excluded from germline confirmation of TP53 tumour variants (also ASCO 2024; UKCGG 2026 notes a low germline conversion rate for TP53 in brain tumours).' };
 const Q_SUSPICION = { key: 'suspicion', title: 'Clinical suspicion', prompt: 'Are there any other clinical suspicions for a germline origin for the variant?' };
@@ -220,7 +250,8 @@ const clinvarCoding = coding => coding.replace(/(del|dup)[ACGT]+$/i, '$1');
 
 async function lookupSingleVariant(state) {
     const { gene } = state;
-    const coding = clinvarCoding(state.coding);
+    const founder = matchFounder(state);
+    const coding = clinvarCoding(founder ? founder.name : state.coding);
     try {
         const searchTerm = encodeURIComponent(`${gene}[gene] ${coding}`);
         const searchUrl = `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=clinvar&term=${searchTerm}&retmode=json&retmax=20`;
@@ -269,6 +300,11 @@ async function lookupSingleVariant(state) {
         else if (state.clinvarSignificance === 'vus' || state.clinvarSignificance === 'benign') state.plpConfirmed = false;
     } catch (e) {
         state.clinvarDone = true; state.clinvarSignificance = 'error';
+    } finally {
+        // CCO v4.0 gives known founder variants as an example of clearly P/LP variants, so
+        // one that ClinVar leaves unresolved starts as P/LP. The card says so, and the
+        // user can change it there.
+        if (founder && ['none', 'conflicting', 'unknown'].includes(state.clinvarSignificance)) state.plpConfirmed = true;
     }
 }
 
@@ -287,6 +323,7 @@ function classifySignificance(overallClass) {
 function evaluateVariant(state) {
     const { gene, plpConfirmed, answers } = state;
     const questions = [];
+    const listedFounder = matchFounder(state);
     const ask = q => { questions.push(q); return answers[q.key]; };
     const pending = () => ({ questions, result: { pending: true } });
     const done = result => ({ questions, result: { pending: false, ...result } });
@@ -300,7 +337,8 @@ function evaluateVariant(state) {
     if (plpConfirmed === null) return { questions, result: null };
     if (plpConfirmed === false) return done({
         rec: 'NOT REQUIRED', color: 'slate', icon: 'fa-ban', sub: 'Variant not classified as P/LP.',
-        rationale: 'Germline follow-up is not required for tumour variants that are not pathogenic or likely pathogenic.', refs: []
+        rationale: 'Germline follow-up is not required for tumour variants that are not pathogenic or likely pathogenic.', refs: [],
+        note: listedFounder ? FOUNDER_NOT_PLP_NOTE : ''
     });
 
     // Step 3 — main gene list, or a known founder variant
@@ -309,8 +347,9 @@ function evaluateVariant(state) {
     let failRefs = [];
     if (rule) {
         const refs = rule.refs || ALL_SOURCES;
-        const rationale = rule.passText ||
-            [rule.passLead, endorsement(gene, refs, rule.subject, rule.context)].filter(Boolean).join(' ');
+        const rationale = (rule.passText ||
+            [rule.passLead, endorsement(gene, refs, rule.subject, rule.context)].filter(Boolean).join(' ')) +
+            (listedFounder ? ' This is also a known founder variant.' : '');
         if (!rule.question) return recommended('Gene on the main germline confirmation list.', rationale, refs, rule.note);
         const ans = ask(rule.question);
         if (!ans) return pending();
@@ -320,7 +359,7 @@ function evaluateVariant(state) {
         failRefs = refs;
     }
 
-    const founder = ask(Q_FOUNDER);
+    const founder = listedFounder ? 'yes' : ask(Q_FOUNDER);
     if (!founder) return pending();
     if (founder === 'yes') return recommended('Known founder variant.',
         'The variant is a known founder variant. CCO recognises known founder variants as tumour-detected variants that may be clearly pathogenic and warrant germline testing.', [REFS.cco]);
