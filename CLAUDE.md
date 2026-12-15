@@ -56,6 +56,9 @@ js/app.js           — Prototype disclaimer + navigation: switchTab, the sideba
                       collapse-to-icons (toggleSidebarCollapse) and the ☰ drawer on
                       narrow screens (toggleNav). Sections are listed in the left
                       sidebar (<nav class="o-side"> in index.html), not a tab bar.
+js/fr.js            — All French (Canadian) text: English sentence → French (see French version)
+js/i18n.js          — Switches the page between English and French (EN/FR buttons)
+tools/check-french.js — Developer check, not loaded by the site: lists untranslated text
 (FAQ and About tabs are static HTML in index.html; team names, photos and the
 contact email are placeholders — [Name], [Affiliation], [Introduction], [email address])
 resources/          — Source PDFs/criteria documents (gitignored, local only)
@@ -63,7 +66,7 @@ resources/          — Source PDFs/criteria documents (gitignored, local only)
 
 Scripts load at the bottom of `index.html` in order: `eligibility.js` →
 `germline.js` → `hematologic.js` → `workflow.js` → `heme-workflow.js` → `ui.js` →
-`workflow-ui.js` → `heme-workflow-ui.js` → `app.js`. All functions are global scope (no modules/bundler). Data and pure logic
+`workflow-ui.js` → `heme-workflow-ui.js` → `app.js` → `fr.js` → `i18n.js`. All functions are global scope (no modules/bundler). Data and pure logic
 live in the domain files; `ui.js` and `workflow-ui.js` own everything that touches
 the DOM.
 
@@ -214,6 +217,28 @@ vice versa (`openHemeStep`), rename/add/remove diagnoses, and edit findings.
   and Apply; file format `octane-heme-workflow`, schema 1.
 - The Run a case view reuses the HHM screen in `ui.js` through `hhmViews`
   (`std` = Tab 4, `local` = this tab); the local view escapes workflow text.
+
+### French version (`js/fr.js`, `js/i18n.js`)
+
+The EN | FR buttons (header and disclaimer pop-up) turn everything on screen into
+Canadian French. The tool itself always runs in English: rules, questions and results are
+untouched, and `i18n.js` swaps the finished text in the page (a MutationObserver catches
+what is drawn later). So both languages always give the same recommendation.
+
+- **Any change to English text needs the same change in `fr.js`** (the English is the
+  key), or that text stays in English. Then run `tools/check-french.js` (how-to at the
+  top of the file): `missing`, `mixed` and `errors` must be empty and `restored` true.
+- `fr.js` explains its placeholders (`§` = gene, `{n}` = number, `<1>…</1>` = bold/link).
+- The choice is kept in the address (`?lang=fr`), never in browser storage.
+- Workflows are stored in English: `I18N.toEnglish()` (in `applyWorkflowEdit`,
+  `geneEdDone`, `hemeStepDone`) turns built-in text left in French back into the built-in
+  rule, so it keeps its guideline references. Text a user types is kept as typed.
+- `searchDiagnoses()` also matches French names, criteria and `FR.synonyms` in French.
+- CCO publishes its criteria in English only. The French says it is an unofficial
+  translation (source line, polyposis table, disclaimer, FAQ, About): keep that. It has not been
+  reviewed by a French-speaking genetics professional.
+- Terms: germinal, variant, P/PP, VSI, jugement clinique, flux de travail local,
+  algorithme (flowchart), arbre décisionnel. No space before ; ! ? and no long dashes.
 
 ### External Dependencies
 

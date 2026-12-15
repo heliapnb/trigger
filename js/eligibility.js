@@ -321,6 +321,7 @@ function normalizeSearchText(s) {
     return (s || '')
         .normalize('NFD').replace(/[̀-ͯ]/g, '') // strip accents: Māori → Maori
         .toLowerCase()
+        .replace(/œ/g, 'oe').replace(/æ/g, 'ae')
         .replace(/tumou?rs?\b/g, 'tumour')
         .replace(/\bphaeo/g, 'pheo')
         .replace(/\boesophag/g, 'esophag')
@@ -338,21 +339,22 @@ function searchDiagnoses(query) {
     if (!q) return [];
 
     const scored = [];
+    const french = I18N.lang === 'fr';  // in French, French and English words both work
 
     Object.keys(dxMapping).forEach(dx => {
-        const name = normalizeSearchText(dx);
+        const names = [dx, ...(french ? [I18N.frText(dx).text] : [])].map(normalizeSearchText);
 
         // 0-3: the diagnosis name itself
-        if (name === q)                { scored.push({ dx, score: 0, len: 0 }); return; }
-        if (name.startsWith(q))        { scored.push({ dx, score: 1, len: 0 }); return; }
-        if (name.includes(q))          { scored.push({ dx, score: 2, len: 0 }); return; }
+        if (names.includes(q))                  { scored.push({ dx, score: 0, len: 0 }); return; }
+        if (names.some(n => n.startsWith(q)))   { scored.push({ dx, score: 1, len: 0 }); return; }
+        if (names.some(n => n.includes(q)))     { scored.push({ dx, score: 2, len: 0 }); return; }
         // a wordy query that spells out the full diagnosis name
-        if ((' ' + q + ' ').includes(' ' + name + ' ')) { scored.push({ dx, score: 3, len: 0 }); return; }
+        if (names.some(n => (' ' + q + ' ').includes(' ' + n + ' '))) { scored.push({ dx, score: 3, len: 0 }); return; }
 
         // 4-6: synonyms — a longer matching synonym is a more specific match,
         // so "eye melanoma" ranks Uveal Melanoma above generic "melanoma".
         let best = null;
-        (dxSynonyms[dx] || []).forEach(s => {
+        [...(dxSynonyms[dx] || []), ...(french ? FR.synonyms[dx] || [] : [])].forEach(s => {
             const n = normalizeSearchText(s);
             let score = null;
             if (n === q)                 score = 4;
@@ -368,7 +370,8 @@ function searchDiagnoses(query) {
 
         // 7: the criteria text of the main section (not the also-check groups, which
         // would list unrelated cancers for searches like "colorectal")
-        if (normalizeSearchText(getCriteriaForDx(dx).join(' ')).includes(q)) {
+        const criteria = getCriteriaForDx(dx);
+        if (normalizeSearchText([...criteria, ...(french ? criteria.map(c => I18N.frText(c).text) : [])].join(' ')).includes(q)) {
             scored.push({ dx, score: 7, len: 0 });
         }
     });

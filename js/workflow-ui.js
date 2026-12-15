@@ -363,7 +363,7 @@ function cancelWorkflowEdit(k = 'solid') {
 
 function applyWorkflowEdit(k = 'solid') {
     const A = WF[k], st = A.state;
-    const d = cloneData(st.draft);
+    const d = I18N.toEnglish(cloneData(st.draft));  // built-in text left in French is the built-in rule
     d.name = (d.name || '').trim();
     const original = wfIsOriginal(d, k);
     if (original && !d.name) d.name = A.originalName;
@@ -743,7 +743,8 @@ function geneEdRemoveGene() {
 }
 
 function geneEdDone() {
-    const { kind, gene, entry } = geneEd;
+    const { kind, gene } = geneEd;
+    const entry = I18N.toEnglish(geneEd.entry);
     // Validate the edited entry the same way a loaded file is validated
     const check = validateWorkflow({
         format: WORKFLOW_FORMAT, schema: WORKFLOW_SCHEMA, name: 'check', maxAge: ORIGINAL_MAX_AGE,

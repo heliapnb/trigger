@@ -323,7 +323,8 @@ function renderHemeStep() {
 }
 
 function hemeStepDone() {
-    const { dxIdx, path, node } = hemeStep;
+    const { dxIdx, path } = hemeStep;
+    const node = I18N.toEnglish(hemeStep.node);
     const errors = [];
     if (node.type === 'question' && !node.q.prompt.trim()) errors.push('Enter the question.');
     if (node.type === 'panel' && !node.panel.trim()) errors.push('Enter or choose a panel.');
